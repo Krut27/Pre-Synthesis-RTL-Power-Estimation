@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large Raw Datasets (Do NOT commit to git)
+data/circuitNetv3.zip
+data/circuitnet_raw/
+data/deepcircuitx_raw/
+data/custom/vcd/
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+experiment_id,timestamp,model_name,increment_stage,dataset,train_samples,test_samples,features_used,mape_percent,mae_mW,rmse_mW,spearman_rho,kendall_tau,pearson_r,inference_latency_ms,status,notes
+EXP-001,2026-09-26 14:14,Analytical Physics Heuristic,Increment 1,CircuitNet 3.0,4003,501,total_cells (k_calibrated),37.30,4.5778,11.8127,0.8914,0.7186,0.8655,0.001,COMPLETED,Physics-based linear capacitance heuristic baseline
+EXP-002,2026-09-26 14:14,Ridge Regression,Increment 1,CircuitNet 3.0,4003,501,Tabular macro features (20 cols),48.10,3.9513,10.1714,0.9261,0.7791,0.9003,0.002,COMPLETED,Linear regression with L2 regularization (alpha=1.0)
+EXP-003,2026-09-26 14:14,Random Forest Regressor,Increment 1,CircuitNet 3.0,4003,501,Tabular macro features (20 cols),13.88,1.8464,7.3291,0.9794,0.8871,0.9498,0.025,COMPLETED,100 trees max_depth=12 n_jobs=-1
+EXP-004,2026-09-26 14:14,XGBoost Regressor,Increment 1,CircuitNet 3.0,4003,501,Tabular macro features (20 cols),14.08,1.7425,6.8296,0.9808,0.8866,0.9571,0.010,COMPLETED,Increment 1 official deliverable (n_est=200 lr=0.05 max_depth=6)
+EXP-005,PENDING,GCN Baseline,Increment 2,CircuitNet 3.0 / DFG,TBD,TBD,Word-level Yosys DFG (vectorless),TBD,TBD,TBD,TBD,TBD,TBD,TBD,SCHEDULED,Topological graph baseline without simulation
+EXP-006,PENDING,GraphSAGE Inductive,Increment 2,CircuitNet 3.0 / DFG,TBD,TBD,Word-level Yosys DFG (vectorless),TBD,TBD,TBD,TBD,TBD,TBD,TBD,SCHEDULED,Inductive neighborhood aggregation
+EXP-007,PENDING,Static GATv2,Increment 2,CircuitNet 3.0 / DFG,TBD,TBD,Word-level Yosys DFG + Global Attention,TBD,TBD,TBD,TBD,TBD,TBD,TBD,SCHEDULED,Static attention on unmapped RTL structure
+EXP-008,PENDING,Activity-Annotated GATv2 (AAGPP),Increment 3,Custom OpenCores + Verilator,TBD,TBD,DFG + Verilator VCD (alpha_i P1_i),TBD,TBD,TBD,TBD,TBD,TBD,TBD,SCHEDULED,Main proposed framework with 3-task power head
+EXP-009,PENDING,AAGPP + Pairwise Ranking Loss,Increment 3,Custom OpenCores + Verilator,TBD,TBD,DFG + Verilator VCD + Rank Loss,TBD,TBD,TBD,TBD,TBD,TBD,TBD,SCHEDULED,Optimized for early design variant ranking fidelity
