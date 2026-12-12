@@ -1,0 +1,108 @@
+{
+  "bootstrap_cis_full_501": {
+    "MAPE (%)": {
+      "lower_95": 11.717541017596268,
+      "mean": 12.951658664782448,
+      "upper_95": 14.2924233508123
+    },
+    "Median APE (%)": {
+      "lower_95": 7.227998391055687,
+      "mean": 8.007407899592296,
+      "upper_95": 9.080390787525658
+    },
+    "MAE (mW)": {
+      "lower_95": 1.1234995432270594,
+      "mean": 1.5645297822365922,
+      "upper_95": 2.2007765199383797
+    },
+    "RMSE (mW)": {
+      "lower_95": 2.2178050220257184,
+      "mean": 6.028112669251158,
+      "upper_95": 10.382164377183727
+    },
+    "R-squared (R2)": {
+      "lower_95": 0.8368366028365924,
+      "mean": 0.9271556951059902,
+      "upper_95": 0.98833074520903
+    },
+    "Spearman rho": {
+      "lower_95": 0.9769188035136945,
+      "mean": 0.9819151087858303,
+      "upper_95": 0.986060463327014
+    },
+    "Pearson r": {
+      "lower_95": 0.9237035367079441,
+      "mean": 0.9651516852398899,
+      "upper_95": 0.9943897145543135
+    }
+  },
+  "paired_tests": [
+    {
+      "Baseline Model": "XGBoost Standalone",
+      "Baseline MAPE (%)": 14.08,
+      "Blend MAPE (%)": 12.95,
+      "Delta MAPE (%)": 1.12,
+      "Wilcoxon W": 78161.0,
+      "Wilcoxon p-val": 1.2096836802640142e-06,
+      "Effect Size r": 0.2431,
+      "Cohen's d": 0.1279,
+      "Statistically Significant (p < 0.05)": true
+    },
+    {
+      "Baseline Model": "Random Forest Standalone",
+      "Baseline MAPE (%)": 13.83,
+      "Blend MAPE (%)": 12.95,
+      "Delta MAPE (%)": 0.88,
+      "Wilcoxon W": 71175.0,
+      "Wilcoxon p-val": 0.0052339202349386115,
+      "Effect Size r": 0.132,
+      "Cohen's d": 0.1284,
+      "Statistically Significant (p < 0.05)": true
+    },
+    {
+      "Baseline Model": "Extra Trees Standalone",
+      "Baseline MAPE (%)": 13.08,
+      "Blend MAPE (%)": 12.95,
+      "Delta MAPE (%)": 0.12,
+      "Wilcoxon W": 64004.0,
+      "Wilcoxon p-val": 0.36388794116237355,
+      "Effect Size r": 0.0179,
+      "Cohen's d": 0.0459,
+      "Statistically Significant (p < 0.05)": false
+    },
+    {
+      "Baseline Model": "GNN Standalone (EXP-010P)",
+      "Baseline MAPE (%)": 29.58,
+      "Blend MAPE (%)": 12.95,
+      "Delta MAPE (%)": 16.63,
+      "Wilcoxon W": 102173.0,
+      "Wilcoxon p-val": 4.07249840302652e-34,
+      "Effect Size r": 0.625,
+      "Cohen's d": 0.2587,
+      "Statistically Significant (p < 0.05)": true
+    },
+    {
+      "Baseline Model": "Analytical Physics (EXP-001)",
+      "Baseline MAPE (%)": 75.35,
+      "Blend MAPE (%)": 12.95,
+      "Delta MAPE (%)": 62.39,
+      "Wilcoxon W": 124600.0,
+      "Wilcoxon p-val": 4.0599277713740423e-81,
+      "Effect Size r": 0.9817,
+      "Cohen's d": 2.8217,
+      "Statistically Significant (p < 0.05)": true
+    }
+  ],
+  "sub_slice_cis": {
+    "clean_slice_mape": {
+      "lower_95": 11.066711088764762,
+      "mean": 13.269402056501335,
+      "upper_95": 15.699950217299168
+    },
+    "mutant_slice_mape": {
+      "lower_95": 11.279359862970326,
+      "mean": 12.779304438632531,
+      "upper_95": 14.388646492243996
+    }
+  }
+}

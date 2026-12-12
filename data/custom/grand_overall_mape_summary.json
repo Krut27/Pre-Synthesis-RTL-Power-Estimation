@@ -1,0 +1,21 @@
+{
+  "total_evaluated_circuits": 3034,
+  "grand_metrics": {
+    "exp017f": {
+      "overall_mape": 13.99,
+      "overall_median_ape": 9.68,
+      "pearson_r": 0.9573,
+      "spearman_rho": 0.9801
+    },
+    "exp018d_decoupled": {
+      "overall_mape": 14.18,
+      "overall_median_ape": 9.99,
+      "pearson_r": 0.955
+    },
+    "primal_gbdt": {
+      "overall_mape": 17.62,
+      "overall_median_ape": 10.42,
+      "pearson_r": 0.9477
+    }
+  }
+}

@@ -1,0 +1,9 @@
+model,blind_n,mape,median_ape,mae_mW,rmse_mW,pearson_r,spearman_rho,r2_score,pct_within_15pct,pct_within_20pct
+Ours: EXP-017F Log-Ensemble,1000,15.62,10.08,3.0281,9.7319,0.955,0.9698,0.9075,66.0,77.0
+Ours: Tuned ExtraTrees (log),1000,15.84,10.0,3.038,9.7668,0.9544,0.9685,0.9068,65.4,76.4
+Ours: Tuned CatBoost (log),1000,15.28,11.11,3.2377,10.0148,0.9524,0.977,0.902,62.5,76.5
+Ours: Tuned XGBoost (log),1000,15.29,10.46,3.1518,9.8196,0.9549,0.974,0.9058,65.2,75.9
+Ours: Tuned HistGB (log),1000,15.49,10.89,3.2129,10.0403,0.9509,0.9751,0.9015,64.5,75.2
+Prior Art: PRIMAL-GBDT (DAC'19),1000,17.14,10.79,3.2078,9.5788,0.9544,0.9716,0.9104,61.6,73.1
+Baseline: Random Forest (MSE),1000,18.2,11.1,3.4431,9.8516,0.9527,0.965,0.9052,61.6,72.7
+Baseline: Ridge Regression,1000,43.14,26.8,4.8021,11.5073,0.9501,0.9375,0.8707,33.1,41.0

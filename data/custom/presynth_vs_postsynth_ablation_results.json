@@ -1,0 +1,105 @@
+{
+  "model_a_post_synthesis": {
+    "grand_mape": 13.847286405472682,
+    "median_ape": 9.452977840819855,
+    "pearson_r": 0.9566268075383688,
+    "features": [
+      "is_augmented",
+      "total_cells",
+      "count_dff",
+      "count_inv",
+      "count_buf",
+      "count_nand",
+      "count_and",
+      "count_nor",
+      "count_or",
+      "count_xor",
+      "count_mux",
+      "count_aoi_oai",
+      "count_adder",
+      "count_other",
+      "ratio_seq_to_comb",
+      "mean_drive_strength",
+      "max_drive_strength",
+      "mean_fanout",
+      "max_fanout",
+      "sum_fanout",
+      "f_arith_quad",
+      "f_mul_comp",
+      "is_arith_kw"
+    ]
+  },
+  "model_b_pure_presynthesis": {
+    "grand_mape": 16.04966283304561,
+    "median_ape": 11.00283390112645,
+    "pearson_r": 0.9558541162064446,
+    "features": [
+      "is_augmented",
+      "total_cells",
+      "count_dff",
+      "count_nand",
+      "count_and",
+      "count_nor",
+      "count_or",
+      "count_xor",
+      "count_mux",
+      "count_adder",
+      "count_other",
+      "ratio_seq_to_comb",
+      "f_arith_quad",
+      "f_mul_comp",
+      "is_arith_kw"
+    ]
+  },
+  "suite_breakdown": [
+    {
+      "suite": "1. CircuitNet Standard Test",
+      "n": 501,
+      "mape_model_a_post": 10.632179693031416,
+      "mape_model_b_pre": 12.116253740065261,
+      "delta": 1.484074047033845
+    },
+    {
+      "suite": "2. CircuitNet Blind Holdout",
+      "n": 1000,
+      "mape_model_a_post": 15.02727912980314,
+      "mape_model_b_pre": 16.223382302765142,
+      "delta": 1.196103172962001
+    },
+    {
+      "suite": "3. CircuitNet Tricky Holdout",
+      "n": 1500,
+      "mape_model_a_post": 13.963950097225313,
+      "mape_model_b_pre": 16.95487301301003,
+      "delta": 2.990922915784717
+    },
+    {
+      "suite": "4. Module 3 External IP Cores",
+      "n": 12,
+      "mape_model_a_post": 12.550017746967796,
+      "mape_model_b_pre": 12.517632438742313,
+      "delta": -0.03238530822548391
+    },
+    {
+      "suite": "5. Canonical Academic ISCAS'85",
+      "n": 9,
+      "mape_model_a_post": 17.92405269427633,
+      "mape_model_b_pre": 19.34597941836354,
+      "delta": 1.4219267240872107
+    },
+    {
+      "suite": "6. Pathological Microarchitectures",
+      "n": 12,
+      "mape_model_a_post": 27.045168600307722,
+      "mape_model_b_pre": 51.20600547974141,
+      "delta": 24.160836879433685
+    },
+    {
+      "suite": "7. Canonical EPFL Benchmark Suite",
+      "n": 10,
+      "mape_model_a_post": 21.47548059932067,
+      "mape_model_b_pre": 19.04412479508762,
+      "delta": -2.43135580423305
+    }
+  ]
+}

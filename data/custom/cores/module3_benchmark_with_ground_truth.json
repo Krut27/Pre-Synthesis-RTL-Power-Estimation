@@ -1,0 +1,160 @@
+{
+  "metrics_summary": {
+    "exp017f_mape": 821.44,
+    "exp017f_median_ape": 202.32,
+    "exp017f_rho": 0.3846,
+    "exp015u_mape": 1174.08,
+    "xgboost_mape": 1206.98
+  },
+  "adder_benchmark": {
+    "ripple_gt_mW": 0.4027,
+    "brent_kung_gt_mW": 0.4185,
+    "golden_divergence_pct": -3.78
+  },
+  "per_core_results": [
+    {
+      "core_id": "picorv32_div",
+      "category": "RISC-V Processor Arithmetic",
+      "cells": 1298,
+      "golden_gt_mW": 3.3204,
+      "exp017f_pred_mW": 1.391,
+      "exp015u_pred_mW": 2.01,
+      "xgboost_pred_mW": 1.54,
+      "exp017f_ape": 58.11,
+      "exp015u_ape": 39.47,
+      "xgboost_ape": 53.62
+    },
+    {
+      "core_id": "fmrv32im_cpu",
+      "category": "RISC-V 32-bit CPU",
+      "cells": 67,
+      "golden_gt_mW": 0.165,
+      "exp017f_pred_mW": 0.938,
+      "exp015u_pred_mW": 1.48,
+      "xgboost_pred_mW": 1.6,
+      "exp017f_ape": 468.48,
+      "exp015u_ape": 796.97,
+      "xgboost_ape": 869.7
+    },
+    {
+      "core_id": "fir_filter",
+      "category": "DSP & Audio Signal Processing",
+      "cells": 2151,
+      "golden_gt_mW": 6.9576,
+      "exp017f_pred_mW": 1.04,
+      "exp015u_pred_mW": 1.7,
+      "xgboost_pred_mW": 1.66,
+      "exp017f_ape": 85.05,
+      "exp015u_ape": 75.57,
+      "xgboost_ape": 76.14
+    },
+    {
+      "core_id": "alu_64",
+      "category": "General Purpose Arithmetic",
+      "cells": 152,
+      "golden_gt_mW": 0.4048,
+      "exp017f_pred_mW": 0.99,
+      "exp015u_pred_mW": 1.31,
+      "xgboost_pred_mW": 1.4,
+      "exp017f_ape": 144.57,
+      "exp015u_ape": 223.62,
+      "xgboost_ape": 245.85
+    },
+    {
+      "core_id": "cordic_core",
+      "category": "Iterative Math & Trigonometry",
+      "cells": 481,
+      "golden_gt_mW": 1.6148,
+      "exp017f_pred_mW": 0.986,
+      "exp015u_pred_mW": 1.45,
+      "xgboost_pred_mW": 1.67,
+      "exp017f_ape": 38.94,
+      "exp015u_ape": 10.21,
+      "xgboost_ape": 3.42
+    },
+    {
+      "core_id": "uart_rx",
+      "category": "Serial Communication",
+      "cells": 77,
+      "golden_gt_mW": 0.1962,
+      "exp017f_pred_mW": 0.887,
+      "exp015u_pred_mW": 1.16,
+      "xgboost_pred_mW": 1.08,
+      "exp017f_ape": 352.09,
+      "exp015u_ape": 491.23,
+      "xgboost_ape": 450.46
+    },
+    {
+      "core_id": "spi_ctrl",
+      "category": "Serial Communication",
+      "cells": 79,
+      "golden_gt_mW": 0.1826,
+      "exp017f_pred_mW": 0.921,
+      "exp015u_pred_mW": 1.41,
+      "xgboost_pred_mW": 1.66,
+      "exp017f_ape": 404.38,
+      "exp015u_ape": 672.18,
+      "xgboost_ape": 809.09
+    },
+    {
+      "core_id": "aes_rcon",
+      "category": "Hardware Cryptography",
+      "cells": 6,
+      "golden_gt_mW": 0.0133,
+      "exp017f_pred_mW": 1.02,
+      "exp015u_pred_mW": 1.46,
+      "xgboost_pred_mW": 1.5,
+      "exp017f_ape": 7569.17,
+      "exp015u_ape": 10877.44,
+      "xgboost_ape": 11178.2
+    },
+    {
+      "core_id": "sync_fifo",
+      "category": "Queue & Storage",
+      "cells": 118,
+      "golden_gt_mW": 0.2544,
+      "exp017f_pred_mW": 0.97,
+      "exp015u_pred_mW": 1.34,
+      "xgboost_pred_mW": 1.22,
+      "exp017f_ape": 281.29,
+      "exp015u_ape": 426.73,
+      "xgboost_ape": 379.56
+    },
+    {
+      "core_id": "dalU_block",
+      "category": "DSP Arithmetic Logic",
+      "cells": 749,
+      "golden_gt_mW": 2.3032,
+      "exp017f_pred_mW": 0.927,
+      "exp015u_pred_mW": 1.36,
+      "xgboost_pred_mW": 1.32,
+      "exp017f_ape": 59.75,
+      "exp015u_ape": 40.95,
+      "xgboost_ape": 42.69
+    },
+    {
+      "core_id": "ripple32",
+      "category": "Carry-Chain Linear Depth",
+      "cells": 157,
+      "golden_gt_mW": 0.4027,
+      "exp017f_pred_mW": 1.45,
+      "exp015u_pred_mW": 1.42,
+      "xgboost_pred_mW": 1.18,
+      "exp017f_ape": 260.07,
+      "exp015u_ape": 252.62,
+      "xgboost_ape": 193.02
+    },
+    {
+      "core_id": "brent_kung32",
+      "category": "Parallel Prefix Tree Depth",
+      "cells": 157,
+      "golden_gt_mW": 0.4185,
+      "exp017f_pred_mW": 0.985,
+      "exp015u_pred_mW": 1.18,
+      "xgboost_pred_mW": 1.18,
+      "exp017f_ape": 135.36,
+      "exp015u_ape": 181.96,
+      "xgboost_ape": 181.96
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "total_circuits": 5004,
+  "unique_families": 2004,
+  "n_splits": 5,
+  "pure_presynth": {
+    "features": [
+      "is_augmented",
+      "total_cells",
+      "count_dff",
+      "count_nand",
+      "count_and",
+      "count_nor",
+      "count_or",
+      "count_xor",
+      "count_mux",
+      "count_adder",
+      "count_other",
+      "ratio_seq_to_comb",
+      "f_arith_quad",
+      "f_mul_comp",
+      "is_arith_kw"
+    ],
+    "fold_mapes": [
+      15.311834458778542,
+      15.301331299917557,
+      14.090036596107874,
+      14.625137628479495,
+      18.53048618196307
+    ],
+    "overall_mape": 15.571173961876461,
+    "pearson_r": 0.9724392523652567,
+    "r2": 0.944933084218493
+  },
+  "mapped_ceiling": {
+    "features": [
+      "is_augmented",
+      "total_cells",
+      "count_dff",
+      "count_inv",
+      "count_buf",
+      "count_nand",
+      "count_and",
+      "count_nor",
+      "count_or",
+      "count_xor",
+      "count_mux",
+      "count_aoi_oai",
+      "count_adder",
+      "count_other",
+      "ratio_seq_to_comb",
+      "mean_drive_strength",
+      "max_drive_strength",
+      "mean_fanout",
+      "max_fanout",
+      "sum_fanout",
+      "f_arith_quad",
+      "f_mul_comp",
+      "is_arith_kw"
+    ],
+    "fold_mapes": [
+      12.928825201192954,
+      13.007693252453773,
+      13.086345004629973,
+      12.842136078796058,
+      16.43506311839796
+    ],
+    "overall_mape": 13.659457964629853,
+    "pearson_r": 0.9732480184370426,
+    "r2": 0.9466327232259882
+  }
+}

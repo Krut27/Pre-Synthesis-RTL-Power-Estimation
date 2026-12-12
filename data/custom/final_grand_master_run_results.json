@@ -1,0 +1,91 @@
+{
+  "total_evaluated_circuits": 3044,
+  "table": [
+    {
+      "testbed": "1. CircuitNet Standard Test",
+      "n_circuits": 501,
+      "exp017f_mape": 10.84,
+      "exp017f_med_ape": 6.16,
+      "exp019x_distilled_mape": 12.15,
+      "exp019x_med_ape": 8.85,
+      "primal_mape": 13.02,
+      "pearson_r": 0.9632
+    },
+    {
+      "testbed": "2. CircuitNet Blind Holdout",
+      "n_circuits": 1000,
+      "exp017f_mape": 15.73,
+      "exp017f_med_ape": 10.61,
+      "exp019x_distilled_mape": 15.78,
+      "exp019x_med_ape": 10.87,
+      "primal_mape": 17.14,
+      "pearson_r": 0.9637
+    },
+    {
+      "testbed": "3. CircuitNet Tricky Holdout",
+      "n_circuits": 1500,
+      "exp017f_mape": 13.76,
+      "exp017f_med_ape": 10.13,
+      "exp019x_distilled_mape": 13.57,
+      "exp019x_med_ape": 10.3,
+      "primal_mape": 14.65,
+      "pearson_r": 0.9533
+    },
+    {
+      "testbed": "4. Module 3 External IP Cores",
+      "n_circuits": 12,
+      "exp017f_mape": 11.58,
+      "exp017f_med_ape": 9.29,
+      "exp019x_distilled_mape": 26.12,
+      "exp019x_med_ape": 27.0,
+      "primal_mape": 275.35,
+      "pearson_r": 0.9971
+    },
+    {
+      "testbed": "5. Canonical Academic ISCAS'85",
+      "n_circuits": 9,
+      "exp017f_mape": 19.07,
+      "exp017f_med_ape": 11.94,
+      "exp019x_distilled_mape": 39.25,
+      "exp019x_med_ape": 44.06,
+      "primal_mape": 206.68,
+      "pearson_r": 0.9543
+    },
+    {
+      "testbed": "6. Pathological Microarchitectures",
+      "n_circuits": 12,
+      "exp017f_mape": 26.9,
+      "exp017f_med_ape": 24.61,
+      "exp019x_distilled_mape": 30.12,
+      "exp019x_med_ape": 24.43,
+      "primal_mape": 219.92,
+      "pearson_r": 0.8422
+    },
+    {
+      "testbed": "7. Canonical EPFL Benchmark Suite",
+      "n_circuits": 10,
+      "exp017f_mape": 22.38,
+      "exp017f_med_ape": 15.89,
+      "exp019x_distilled_mape": 30.81,
+      "exp019x_med_ape": 31.99,
+      "primal_mape": 59.45,
+      "pearson_r": 0.9338
+    }
+  ],
+  "grand_totals": {
+    "exp017f": {
+      "overall_mape": 14.02,
+      "overall_med_ape": 9.72,
+      "pearson_r": 0.9573,
+      "spearman_rho": 0.9802
+    },
+    "exp019x_distilled": {
+      "overall_mape": 14.31,
+      "overall_med_ape": 10.36,
+      "pearson_r": 0.9549
+    },
+    "primal_gbdt": {
+      "overall_mape": 17.75
+    }
+  }
+}

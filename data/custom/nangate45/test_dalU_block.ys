@@ -1,0 +1,9 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/dalU_block.v"
+hierarchy -check -top dALU
+proc
+opt
+techmap
+opt
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/dalU_block_nangate_mapped.v"

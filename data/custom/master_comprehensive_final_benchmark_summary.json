@@ -1,0 +1,152 @@
+{
+  "tricky_blind_1500": {
+    "n_designs": 1500,
+    "ours": {
+      "mape": 13.76,
+      "median_ape": 10.13,
+      "pearson_r": 0.9533,
+      "spearman_rho": 0.9823
+    },
+    "primal": {
+      "mape": 14.65,
+      "median_ape": 10.58,
+      "pearson_r": 0.9427
+    }
+  },
+  "tricky_16_microarchitectures": {
+    "n_circuits": 12,
+    "k_layout": 9.25,
+    "pearson_r": 0.8422,
+    "spearman_rho": 0.9088,
+    "ours": {
+      "mape": 26.91,
+      "median_ape": 24.58
+    },
+    "primal": {
+      "mape": 220.0,
+      "median_ape": 97.79
+    },
+    "table": [
+      {
+        "circuit_id": "rca_64",
+        "total_cells": 328,
+        "count_dff": 0,
+        "golden_mW": 0.1845,
+        "ours_mW": 0.1696,
+        "ours_ape_pct": 8.09,
+        "primal_mW": 0.151,
+        "primal_ape_pct": 18.18
+      },
+      {
+        "circuit_id": "cla_64",
+        "total_cells": 320,
+        "count_dff": 0,
+        "golden_mW": 0.1703,
+        "ours_mW": 0.1687,
+        "ours_ape_pct": 0.95,
+        "primal_mW": 0.1728,
+        "primal_ape_pct": 1.45
+      },
+      {
+        "circuit_id": "kogge_stone_32",
+        "total_cells": 224,
+        "count_dff": 0,
+        "golden_mW": 0.1536,
+        "ours_mW": 0.115,
+        "ours_ape_pct": 25.12,
+        "primal_mW": 0.0,
+        "primal_ape_pct": 99.99
+      },
+      {
+        "circuit_id": "shift_reg_pure_128",
+        "total_cells": 128,
+        "count_dff": 128,
+        "golden_mW": 0.093,
+        "ours_mW": 0.1439,
+        "ours_ape_pct": 54.72,
+        "primal_mW": 0.6186,
+        "primal_ape_pct": 565.22
+      },
+      {
+        "circuit_id": "lfsr_fibonacci_64",
+        "total_cells": 67,
+        "count_dff": 64,
+        "golden_mW": 0.049,
+        "ours_mW": 0.0737,
+        "ours_ape_pct": 50.34,
+        "primal_mW": 0.2946,
+        "primal_ape_pct": 501.31
+      },
+      {
+        "circuit_id": "ring_counter_64",
+        "total_cells": 64,
+        "count_dff": 64,
+        "golden_mW": 0.0465,
+        "ours_mW": 0.0729,
+        "ours_ape_pct": 56.54,
+        "primal_mW": 0.3109,
+        "primal_ape_pct": 567.92
+      },
+      {
+        "circuit_id": "johnson_counter_64",
+        "total_cells": 64,
+        "count_dff": 64,
+        "golden_mW": 0.0465,
+        "ours_mW": 0.0729,
+        "ours_ape_pct": 56.54,
+        "primal_mW": 0.3109,
+        "primal_ape_pct": 567.92
+      },
+      {
+        "circuit_id": "crossbar_switch_4x4_8bit",
+        "total_cells": 176,
+        "count_dff": 0,
+        "golden_mW": 0.1198,
+        "ours_mW": 0.091,
+        "ours_ape_pct": 24.04,
+        "primal_mW": 0.0813,
+        "primal_ape_pct": 32.12
+      },
+      {
+        "circuit_id": "onehot_decoder_6to64",
+        "total_cells": 92,
+        "count_dff": 0,
+        "golden_mW": 0.0814,
+        "ours_mW": 0.0503,
+        "ours_ape_pct": 38.22,
+        "primal_mW": 0.0036,
+        "primal_ape_pct": 95.6
+      },
+      {
+        "circuit_id": "priority_encoder_64to6",
+        "total_cells": 146,
+        "count_dff": 0,
+        "golden_mW": 0.0832,
+        "ours_mW": 0.0787,
+        "ours_ape_pct": 5.4,
+        "primal_mW": 0.0104,
+        "primal_ape_pct": 87.48
+      },
+      {
+        "circuit_id": "crc32_parallel",
+        "total_cells": 82,
+        "count_dff": 0,
+        "golden_mW": 0.0446,
+        "ours_mW": 0.0455,
+        "ours_ape_pct": 1.96,
+        "primal_mW": 0.0,
+        "primal_ape_pct": 99.98
+      },
+      {
+        "circuit_id": "fsm_traffic_complex",
+        "total_cells": 78,
+        "count_dff": 12,
+        "golden_mW": 0.0737,
+        "ours_mW": 0.0744,
+        "ours_ape_pct": 0.95,
+        "primal_mW": 0.0758,
+        "primal_ape_pct": 2.84
+      }
+    ]
+  }
+}

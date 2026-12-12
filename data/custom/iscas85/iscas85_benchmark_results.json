@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "dataset_name": "ISCAS'85 Canonical Digital Benchmarks",
+    "sample_size": 9,
+    "exp017f_mape": 14.93,
+    "exp017f_median_ape": 10.47,
+    "exp017f_pearson_r": 0.9716,
+    "exp017f_spearman_rho": 0.9456,
+    "primal_mape": 232.21,
+    "primal_median_ape": 42.84,
+    "primal_pearson_r": 0.9582,
+    "primal_spearman_rho": 0.9289
+  },
+  "per_circuit_results": [
+    {
+      "circuit_id": "c17",
+      "description": "NAND gate primitive circuit",
+      "gates": 6,
+      "golden_gt_mW": 0.0126,
+      "exp017f_pred_mW": 0.0135,
+      "primal_pred_mW": 0.2275,
+      "exp017f_ape": 7.34,
+      "primal_ape": 1705.95
+    },
+    {
+      "circuit_id": "c432",
+      "description": "27-channel interrupt controller",
+      "gates": 86,
+      "golden_gt_mW": 0.2236,
+      "exp017f_pred_mW": 0.1787,
+      "primal_pred_mW": 0.0495,
+      "exp017f_ape": 20.08,
+      "primal_ape": 77.88
+    },
+    {
+      "circuit_id": "c499",
+      "description": "32-bit SEC-DED error-correcting circuit",
+      "gates": 166,
+      "golden_gt_mW": 0.5699,
+      "exp017f_pred_mW": 0.464,
+      "primal_pred_mW": 0.9655,
+      "exp017f_ape": 18.58,
+      "primal_ape": 69.42
+    },
+    {
+      "circuit_id": "c880",
+      "description": "8-bit arithmetic logic unit (ALU)",
+      "gates": 167,
+      "golden_gt_mW": 0.4438,
+      "exp017f_pred_mW": 0.4663,
+      "primal_pred_mW": 0.6339,
+      "exp017f_ape": 5.07,
+      "primal_ape": 42.84
+    },
+    {
+      "circuit_id": "c1355",
+      "description": "32-bit SEC-DED circuit (NAND structural)",
+      "gates": 166,
+      "golden_gt_mW": 0.5706,
+      "exp017f_pred_mW": 0.464,
+      "primal_pred_mW": 0.9655,
+      "exp017f_ape": 18.68,
+      "primal_ape": 69.22
+    },
+    {
+      "circuit_id": "c1908",
+      "description": "16-bit SEC-DED error-correcting circuit",
+      "gates": 208,
+      "golden_gt_mW": 0.6227,
+      "exp017f_pred_mW": 0.5575,
+      "primal_pred_mW": 0.8536,
+      "exp017f_ape": 10.47,
+      "primal_ape": 37.08
+    },
+    {
+      "circuit_id": "c3540",
+      "description": "8-bit ALU and multi-function control unit",
+      "gates": 507,
+      "golden_gt_mW": 1.43,
+      "exp017f_pred_mW": 1.2954,
+      "primal_pred_mW": 1.134,
+      "exp017f_ape": 9.41,
+      "primal_ape": 20.7
+    },
+    {
+      "circuit_id": "c5315",
+      "description": "9-bit ALU with lookahead carry generators",
+      "gates": 747,
+      "golden_gt_mW": 1.9455,
+      "exp017f_pred_mW": 1.9297,
+      "primal_pred_mW": 2.7019,
+      "exp017f_ape": 0.81,
+      "primal_ape": 38.88
+    },
+    {
+      "circuit_id": "c6288",
+      "description": "16x16-bit array multiplier (high switching)",
+      "gates": 1338,
+      "golden_gt_mW": 6.4633,
+      "exp017f_pred_mW": 3.6224,
+      "primal_pred_mW": 4.6576,
+      "exp017f_ape": 43.95,
+      "primal_ape": 27.94
+    }
+  ]
+}

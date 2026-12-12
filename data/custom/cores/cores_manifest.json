@@ -1,0 +1,112 @@
+[
+  {
+    "core_id": "picorv32_div",
+    "category": "RISC-V Processor Arithmetic",
+    "file": "picorv32_div.v",
+    "size_kb": 2.6,
+    "description": "PicoRV32 cycle-accurate multi-stage integer hardware divider",
+    "verified_cell_count": 81,
+    "verified_dff_count": 15,
+    "pyg_nodes": 81,
+    "pyg_edges": 129
+  },
+  {
+    "core_id": "fmrv32im_cpu",
+    "category": "RISC-V 32-bit CPU",
+    "file": "fmrv32im_cpu.v",
+    "size_kb": 4.4,
+    "description": "Full RV32IM RISC-V integer and multiplier core with AXI-Lite bus",
+    "verified_cell_count": 49,
+    "verified_dff_count": 7,
+    "pyg_nodes": 49,
+    "pyg_edges": 81
+  },
+  {
+    "core_id": "fir_filter",
+    "category": "DSP & Audio Signal Processing",
+    "file": "fir_filter.v",
+    "size_kb": 1.3,
+    "description": "Multi-tap Finite Impulse Response (FIR) digital filter",
+    "verified_cell_count": 22,
+    "verified_dff_count": 8,
+    "pyg_nodes": 22,
+    "pyg_edges": 25
+  },
+  {
+    "core_id": "alu_64",
+    "category": "General Purpose Arithmetic",
+    "file": "alu_64.v",
+    "size_kb": 1.9,
+    "description": "Multi-function 64-bit ALU with arithmetic, shift, and boolean logic",
+    "verified_cell_count": 38,
+    "verified_dff_count": 6,
+    "pyg_nodes": 38,
+    "pyg_edges": 46
+  },
+  {
+    "core_id": "cordic_core",
+    "category": "Iterative Math & Trigonometry",
+    "file": "cordic_core.v",
+    "size_kb": 1.7,
+    "description": "Iterative CORDIC processor for sine, cosine, and vector rotations",
+    "verified_cell_count": 11,
+    "verified_dff_count": 2,
+    "pyg_nodes": 11,
+    "pyg_edges": 16
+  },
+  {
+    "core_id": "uart_rx",
+    "category": "Serial Communication",
+    "file": "uart_rx.v",
+    "size_kb": 2.1,
+    "description": "Full-featured asynchronous UART receiver with oversampling and parity",
+    "verified_cell_count": 70,
+    "verified_dff_count": 4,
+    "pyg_nodes": 70,
+    "pyg_edges": 140
+  },
+  {
+    "core_id": "spi_ctrl",
+    "category": "Serial Communication",
+    "file": "spi_ctrl.v",
+    "size_kb": 1.7,
+    "description": "Master SPI controller with configurable clock dividers and transfer modes",
+    "verified_cell_count": 36,
+    "verified_dff_count": 6,
+    "pyg_nodes": 36,
+    "pyg_edges": 63
+  },
+  {
+    "core_id": "aes_rcon",
+    "category": "Hardware Cryptography",
+    "file": "aes_rcon.v",
+    "size_kb": 0.8,
+    "description": "Rijndael AES-128 cryptographic key scheduling and round-constant logic",
+    "verified_cell_count": 4,
+    "verified_dff_count": 3,
+    "pyg_nodes": 4,
+    "pyg_edges": 3
+  },
+  {
+    "core_id": "sync_fifo",
+    "category": "Queue & Storage",
+    "file": "sync_fifo.v",
+    "size_kb": 0.9,
+    "description": "Synchronous circular buffer FIFO with gray-coded empty/full pointers",
+    "verified_cell_count": 13,
+    "verified_dff_count": 4,
+    "pyg_nodes": 13,
+    "pyg_edges": 12
+  },
+  {
+    "core_id": "dalU_block",
+    "category": "DSP Arithmetic Logic",
+    "file": "dalU_block.v",
+    "size_kb": 1.1,
+    "description": "DSP arithmetic block with barrel shifter and accumulator",
+    "verified_cell_count": 45,
+    "verified_dff_count": 4,
+    "pyg_nodes": 45,
+    "pyg_edges": 99
+  }
+]

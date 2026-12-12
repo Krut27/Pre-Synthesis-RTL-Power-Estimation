@@ -1,0 +1,10 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/sync_fifo.v"
+hierarchy -check -top sync_fifo
+proc
+opt
+techmap
+opt
+dfflibmap -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/sync_fifo_nangate_mapped.v"

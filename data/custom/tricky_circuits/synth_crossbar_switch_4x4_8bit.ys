@@ -1,0 +1,11 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/tricky_circuits/crossbar_switch_4x4_8bit.v"
+hierarchy -check -top crossbar_switch_4x4_8bit
+proc
+opt
+simplemap
+opt
+dfflibmap -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+opt
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/tricky_circuits/crossbar_switch_4x4_8bit_nangate_mapped.v"

@@ -1,0 +1,17 @@
+{
+  "Config A (MSE Log-Density)": {
+    "grand_mape": 13.847286405472682,
+    "med_ape": 9.452977840819855,
+    "top10_ape": 113.77709732258135
+  },
+  "Config B (MAE / L1 Objective)": {
+    "grand_mape": 14.685784588644745,
+    "med_ape": 10.450248118671183,
+    "top10_ape": 118.52610988575661
+  },
+  "Config C (Power-Weighted MSE)": {
+    "grand_mape": 14.000958667729616,
+    "med_ape": 9.583589199025155,
+    "top10_ape": 126.7786768837864
+  }
+}

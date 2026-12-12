@@ -1,0 +1,5 @@
+Condition,All 501 MAPE (%),Clean 187 MAPE (%),Mutant 314 MAPE (%),All 501 MAE (mW),Clean 187 MAE (mW),Mutant 314 MAE (mW),Spearman rho,Pearson r
+Full Dynamic Activity (Baseline),30.04,25.83,32.54,4.839,2.937,5.972,0.9185,0.8155
+Zero Macro dyn_power_proxy Only,30.1,26.13,32.47,4.79,2.892,5.921,0.9188,0.8149
+"Complete Static Fallback (alpha=0.1, P1=0.5)",30.2,26.09,32.65,4.959,2.947,6.157,0.9155,0.8063
+Scrambled Dynamic Activity (Permuted),29.92,25.45,32.59,4.878,2.923,6.042,0.919,0.8131

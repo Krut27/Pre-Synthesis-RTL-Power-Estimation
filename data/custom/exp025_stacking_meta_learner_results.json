@@ -1,0 +1,23 @@
+{
+  "model_name": "EXP-025 Stacking Meta-Learner",
+  "meta_weights": {
+    "m1_detour": 0.0,
+    "m2_quad_arith": 0.14427586863115038,
+    "m3_glitch": 0.0,
+    "decoupled_engine": 0.8557241313688496
+  },
+  "grand_total_mape": 13.986347074055603,
+  "grand_total_median_ape": 9.663047990456224,
+  "pearson_r": 0.9541552264652744,
+  "pathological_mape": 13.89940455809156,
+  "top10_outlier_mape": 106.20332519848236,
+  "per_suite_mape": {
+    "1. CircuitNet Standard Test": 10.45659277610209,
+    "2. CircuitNet Blind Holdout": 15.14496925150687,
+    "3. CircuitNet Tricky Holdout": 14.336537853983701,
+    "4. Module 3 External IP Cores": 12.650409812872056,
+    "5. Canonical Academic ISCAS'85": 16.188165345854436,
+    "6. Pathological Microarchitectures": 13.89940455809156,
+    "7. Canonical EPFL Benchmark Suite": 22.162021955142997
+  }
+}

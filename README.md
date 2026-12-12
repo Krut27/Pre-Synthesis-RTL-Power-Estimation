@@ -1,154 +1,169 @@
-# ⚡ Pre-Synthesis RTL Power Estimation via Graph Neural Networks & Switching Traces
+# Early-Stage RTL Power Estimation at 45 nm
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-Increment%201%20Completed-brightgreen.svg)](PROGRESS_TRACKER.md)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Dataset](https://img.shields.io/badge/Dataset-CircuitNet%203.0-orange.svg)](https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0)
+**Course:** Machine Learning for Electronics Engineering (EEE G513), BITS Pilani  
+**Team:** Harsh Shah, Krutiksinh Rana, Badal Sardana  
+**Target:** Nangate45 Open Cell Library, VDD = 1.1 V
 
-> **Course Project:** Machine Learning for Electronics (MLEE)  
-> **Core Question:** *Can a model predict a digital design's power consumption directly from unmapped RTL structure and simulated switching activity, accurately enough to reject suboptimal microarchitectures early, without paying the cost of full gate-level synthesis and power analysis?*
+Code and data for the project report (`report/IEEE_Report.pdf` or `IEEE_FINAL_REPORT.pdf`) and presentation (`presentation/RTL_Power_Estimation.pptx` or `RTL_Power_Estimation_11slides_polished_v3.pptx`). In the Drive package, the code is bundled in `code.zip`, with the report and presentation in their respective folders. Two tracks:
 
----
+1. **Track 1, graph neural network.** Unmapped RTL is elaborated by Yosys into a dataflow graph (22-D node features,
+   3-D edge features). Vectorless switching activity (alpha, P1) is propagated over the graph
+   (`src/dynamic_propagation.py`) and fed to GCN / GraphSAGE / GATv2 baselines, the multi-scale edge-aware GNN
+   (EXP-010P) and `DynamicAAGPP` (EXP-009P).
+2. **Track 2, tree ensemble.** Predicts log power density (power / `total_cells`) from 15 pre-synthesis or 23 mapped
+   features, with a quadratic multiplier feature, a sequential / combinational decoupled variant, an adaptive blend,
+   a stacking meta-learner and a conformal band. ExtraTrees (0.85) + CatBoost + XGBoost + HistGradientBoosting (0.05 each).
 
-## 📌 Project Overview
+## Setup
 
-Traditional electronic design automation (EDA) power estimation requires running logic synthesis, place-and-route (P&R), and gate-level power simulation. On a modern System-on-Chip (SoC) or processor core, this process takes **1 to 5+ hours per design variant**, creating a severe bottleneck for early-stage Power-Performance-Area (PPA) exploration.
+Python 3.10-3.13 (tested on 3.13.5 with torch 2.15, torch_geometric 2.8, yowasp-yosys 0.70).
 
-This project builds an **early PPA power estimation surrogate** that trades a modest accuracy tolerance for an order-of-magnitude reduction in analysis turnaround time:
-* **Target Speedup:** $\ge 30\times\text{–}45\times$ faster than full gate-level synthesis + OpenSTA power reporting.
-* **Target Accuracy:** $\text{MAPE} \le 15\%$ on dynamic workloads, with **Spearman Rank Correlation $\rho \ge 0.90$** to guarantee faithful design-variant ranking.
-* **Open-Source Toolchain:** 100% free toolflow utilizing **Yosys** (RTL graph extraction), **Verilator** (fast C++ simulation), and **OpenROAD / OpenSTA** with the **Nangate45** open cell library.
-
----
-
-## 📚 External Datasets & References
-
-This project leverages both large-scale public EDA benchmarks for rapid bootstrapping and custom simulation workloads for dynamic activity evaluation:
-
-| Resource | Description | Links & Citations |
-| :--- | :--- | :--- |
-| **CircuitNet 3.0** | Large-scale multi-modal EDA dataset with 15,863 design instances in 45nm planar CMOS, complete synthesized netlists, cell metadata, and sign-off power labels. | • [Hugging Face Dataset](https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0)<br>• [Official GitHub Repository](https://github.com/sklp-eda-lab/iclr-circuitnet_3.0)<br>• *ICLR 2026 Benchmark* |
-| **DeepCircuitX** | Repository- and module-level dataset for RTL code understanding, generation, and PPA analysis spanning multiple granularities. | • [arXiv:2502.18297](https://arxiv.org/abs/2502.18297)<br>• [LCM-Team GitBook Docs](https://zeju.gitbook.io/lcm-team/deepcircuitx/introduction-of-our-dataset) |
-| **VIRTUAL** (2025) | Combines Transformers over input waveforms with GNNs over RTL structure to predict dynamic power, achieving ~14× speedup at ~23% MAPE. | Reference architecture for multi-modality learning |
-| **DR-GNN / DynamicRTL** (AAAI 2026) | Operator-level Control Data Flow Graph (CDFG) representation learning over dynamic multi-cycle simulation traces. | • [GitHub: magicyang1573/DynamicRTL](https://github.com/magicyang1573/DynamicRTL)<br>• *AAAI 2026 Presentation* |
-| **PRIMAL** (DAC 2019) | Foundation work demonstrating ML inference of power from RTL-derived switching activity features. | • *ACM/IEEE DAC 2019* |
-
----
-
-## 🏗️ 3-Stage Incremental Architecture
-
-To ensure continuous verification and robust scientific ablation, the project progresses through three distinct increments:
-
-```mermaid
-graph TD
-    subgraph Inc1 ["Increment 1: Structural Tabular Baseline (Completed)"]
-        D1[CircuitNet 3.0 Metadata] --> F1[Tabular Macro Metrics<br/>FFs, MUXs, Logic Depth]
-        F1 --> M1[XGBoost & Random Forest]
-        M1 --> R1[MAPE: ~14% | Spearman ρ: 0.98<br/>Speedup: >1000×]
-    end
-
-    subgraph Inc2 ["Increment 2: Topology-Aware Graph Surrogate (In Progress)"]
-        RTL2[Verilog RTL Source] --> Yosys[Yosys write_json]
-        Yosys --> DFG[Word-Level Operator Graph]
-        DFG --> GNN2[Inductive GATv2 / GraphSAGE]
-        GNN2 --> R2[Captures Logic Cones & Path Depth<br/>Speedup: ~200–500×]
-    end
-
-    subgraph Inc3 ["Increment 3: Full Dynamic Framework - AAGPP (Proposed)"]
-        RTL3[Verilog RTL Source] --> Verilator[Verilator Fast C++ Sim]
-        Stimulus[Diverse Input Workloads] --> Verilator
-        Verilator --> VCD[VCD/SAIF Switching Traces]
-        VCD & DFG --> DynamicGraph[Activity-Annotated DFG<br/>Node α_i, P1_i + Edge Activity]
-        DynamicGraph --> AAGPP[Activity-Annotated GATv2 + Rank Loss]
-        AAGPP --> R3[Workload-Aware Power Head<br/>MAPE ≤15% | ρ ≥0.90 | Speedup: ~30–45×]
-    end
-
-    Inc1 -.-> Inc2
-    Inc2 -.-> Inc3
-```
-
----
-
-## 🏆 Current Benchmark Leaderboard (Increment 1)
-
-Evaluated on **501 held-out test designs** from CircuitNet 3.0:
-
-| Model | Stage | Input Features | MAPE (%) | MAE (mW) | RMSE (mW) | Spearman Rank $\rho$ | Pearson $r$ | Latency |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Analytical Heuristic** | Inc 1 | Single calibrated capacitance constant | 37.30% | 4.58 mW | 11.81 mW | 0.8914 | 0.8655 | $<0.001\,\text{ms}$ |
-| **Ridge Regression** | Inc 1 | Macro tabular features with L2 penalty | 48.10% | 3.95 mW | 10.17 mW | 0.9261 | 0.9003 | $<0.01\,\text{ms}$ |
-| **Random Forest** | Inc 1 | 100 trees, max depth 12 | 13.88% | 1.85 mW | 7.33 mW | 0.9794 | 0.9498 | $0.03\,\text{ms}$ |
-| **XGBoost Regressor** | **Inc 1** | **200 trees, learning rate 0.05, max depth 6** | **14.08%** | **1.74 mW** | **6.83 mW** | **0.9808** | **0.9571** | **$0.01\,\text{ms}$** |
-
-*For complete experiment tracking, see [experiments.csv](experiments.csv) and [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*
-
----
-
-## 🚀 Quickstart & Reproducibility
-
-### 1. Installation
-Clone the repository and install the dependencies:
 ```bash
-git clone https://github.com/Krut27/Pre-Synthesis-RTL-Power-Estimation.git
-cd Pre-Synthesis-RTL-Power-Estimation
 pip install -r requirements.txt
 ```
 
-### 2. Download Dataset
-Download the pre-packaged CircuitNet 3.0 dataset archive (1.03 GB) from Hugging Face:
+## Quick checks (no download, about 15 s each)
+
 ```bash
+python demo.py                            # 4 circuits whose RTL family is not in training; trains in memory, writes nothing
+python demo.py --mode mapped              # 23-feature model
+python demo.py --circuit 4301_square.e4   # one circuit from the test / blind / tricky sets
+python demo.py --benchmark                # all 501 circuits of data/processed/test.csv
+
+python scripts/reproduce_all_tables.py    # print Tables I-VII from results/
+```
+
+## Track 2 runs (tabular; read only `data/`, 0.5-1 min each, rerun matches `results/` to about 1e-13)
+
+```bash
+python scripts/run_honest_group_split_eval.py            # Table I
+python scripts/test_pure_presynth_features.py            # Table II
+python scripts/benchmark_outlier_methods_comparison.py   # Table III
+python scripts/explore_adaptive_meta_learner.py          # Table V (single / decoupled / adaptive)
+python scripts/explore_stacking_meta_learner.py          # Table V (stacking)
+python scripts/explore_conformal_uncertainty_bands.py    # Table VI
+python src/train_baseline.py                             # Increment-1 tabular baselines (Ridge, RF, XGBoost)
+```
+
+## Track 1 runs (graph pipeline)
+
+The graphs are not shipped (84 MB per set); they are built from the raw CircuitNet data. All steps below were run
+end to end on a clean copy of this folder.
+
+```bash
+# 1. Data (about 1 GB download, 14 GB extracted). data/processed/{train,val,test}.csv are already included and are
+#    rebuilt byte-identically by step 1b.
 python scripts/download_circuitnet.py
+python scripts/preprocess_circuitnet.py                              # 1b (about 3 min), optional
+
+# 2. Graphs from RTL with Yosys (about 4 min with 6 workers) and activity annotation (about 1.5 min)
+python src/yosys_to_pyg.py dataset --workers 6                       # 3,999 / 499 / 501 graphs (5 designs fail Yosys elaboration)
+python scripts/annotate_dynamic_activity.py                          # data/processed/dynamic_graphs/
+
+# 3. Train the paper's GNNs (checkpoints go to models/; a full run is hours on CPU, see below)
+python src/train_gnn.py --model gcn   --readout mean     --exp-id EXP-005 --epochs 60 --patience 15
+python src/train_gnn.py --model sage  --readout mean     --exp-id EXP-006 --epochs 60 --patience 15
+python src/train_gnn.py --model gatv2 --readout gap_size --exp-id EXP-007 --epochs 60 --patience 15 --lr 5e-4 --wd 1e-3 --dropout 0.3
+python scripts/train_dynamic_aagpp.py --exp-id EXP-009P --seeds 0 --epochs 45 --patience 10 --mape-weight 0.7 --rank-weight 0.3
+python scripts/train_exp010p.py       --exp-id EXP-010P --seeds 0 1 2 --epochs 45 --patience 10
+
+# 4. Analyses that load the EXP-010P / EXP-009P checkpoints
+python scripts/ablate_dynamic_activity_deep.py           # Table IV
+python scripts/ablation_component.py                     # Table VII
+python scripts/validate_topology.py                      # ripple-carry vs Brent-Kung adder check (uses tests/rtl)
 ```
 
-### 3. Preprocess Features & Power Labels
-Parse the design metadata, extract the tabular feature matrices, and generate the 80/10/10 train/val/test splits:
-```bash
-python scripts/preprocess_circuitnet.py
+Training logs append to `results/experiments.csv`. Measured here: EXP-010P takes about 30 s per epoch per seed on
+CPU, so the three-seed run is roughly 70 minutes; the other trainings were not timed.
+
+**What is verified for Track 1.** Every script above runs without error, and the graph build matches the original
+graph counts. The training commands use the arguments stored in the original checkpoints. The step-3 trainings
+were only run for 1-2 epochs as a check, not to convergence, so retraining is not guaranteed to give the paper's
+GNN numbers (different hardware and seeds, and the graphs are re-annotated). `results/dynamic_activity_ablation_deep.csv`
+and `results/formal_ablation_results.csv` are the outputs of the original full training run; the checkpoints
+themselves are not shipped.
+
+## Results (printed by `scripts/reproduce_all_tables.py`)
+
+**Table I, out-of-family generalisation.** 5-fold `GroupKFold`, 5,004 circuits, 2,004 RTL families; every mutant of a
+base design (`<name>.e0`, `.e1`, ...) is on the same side of the split. This is the only family-disjoint evaluation.
+
+| Model | Features | MAPE | Pearson r | R^2 |
+|---|:---:|:---:|:---:|:---:|
+| Pre-synthesis | 15 | 15.57 % | 0.9724 | 0.9449 |
+| Mapped | 23 | 13.66 % | 0.9732 | 0.9466 |
+
+**Table II, mapped vs pre-synthesis on seven suites** (3,044 circuits; 71-79 % of the circuits in suites 1-3 share an
+RTL family with `train.csv`, so these are not family-disjoint).
+
+| Suite | N | Mapped | Pre-synthesis |
+|---|--:|--:|--:|
+| 1. CircuitNet standard test | 501 | 10.63 % | 12.12 % |
+| 2. CircuitNet blind holdout | 1,000 | 15.03 % | 16.22 % |
+| 3. CircuitNet tricky holdout | 1,500 | 13.96 % | 16.95 % |
+| 4. External IP cores | 12 | 12.55 % | 12.52 % |
+| 5. ISCAS'85 | 9 | 17.92 % | 19.35 % |
+| 6. Pathological microarchitectures | 12 | 27.05 % | 51.21 % |
+| 7. EPFL | 10 | 21.48 % | 19.04 % |
+| **All** | **3,044** | **13.85 %** | **16.05 %** |
+
+Suites 4-7 have 9-12 circuits each, so their percentages are noisy. Pre-synthesis is much worse on the pathological set.
+
+**Table III, largest-error circuits.** The quadratic multiplier feature lowers the mean error of the ten worst
+circuits from 158.1 % to 113.8 % (`4301_square.e4` 299.8 % to 136.0 %, `4629_MAC.e8` 146.9 % to 67.0 %). One of the ten
+gets worse, and most stay above 100 %.
+
+**Table IV, dynamic-activity ablation (GNN, 501 test designs).** Full activity 30.04 %, zero macro proxy 30.10 %,
+static fallback 30.20 %, scrambled activity 29.92 %. The four conditions are within 0.3 points, i.e. this ablation
+does not show the GNN using the activity features.
+
+**Table V, power-density variants** (3,044 circuits): single 13.85 %, decoupled 13.91 %, adaptive blend 13.82 %,
+stacking 13.99 %.
+
+**Table VI, conformal band** `[0.742x, 1.349x]`, nominal 90 %, measured **87.0 %** coverage (74.4 % for the 80 % band);
+ISCAS'85 and EPFL are covered 67 % and 60 % of the time.
+
+**Table VII, component ablation (501 test designs).** GNN alone 29.58 % MAPE; Random Forest 13.83 %, XGBoost 14.08 %,
+ExtraTrees 13.08 %; GNN + trees blend 12.95 %.
+
+## Data
+
+| Path | Content |
+|---|---|
+| `data/processed/{train,val,test}.csv` | CircuitNet 3.0 tabular features and reference power (4,003 / 500 / 501 circuits); random shuffle with seed 42, not by family |
+| `data/custom/blind_dataset_1000.csv`, `tricky_blind_dataset_1500.csv` | Additional CircuitNet circuits (1,000 / 1,500) |
+| `data/custom/cores/`, `iscas85/`, `tricky_circuits/`, `epfl/` | External suites (12 / 9 / 12 / 10 circuits) |
+
+The four `data/custom/` suites were generated by a Yosys + Nangate45 flow in the full project repository; those
+generator scripts are not part of this package, so the suites are provided as data only.
+
+## Caveats & Open Items
+
+- Reference power comes from the CircuitNet 3.0 flow (EDA tool results), not from silicon measurement.
+- `is_arith_kw` is derived from the design name, a heuristic and not an RTL property.
+- The "pre-synthesis" tree model drops the mapping-dependent features (drive strength, fan-out, buffer / inverter /
+  AOI counts) but still scales its output by the mapped cell count.
+- In `demo.py`, a single-circuit call takes about 20-80 ms (four models through pandas); batched prediction is about
+  0.16 ms per circuit.
+- **DynamicAAGPP:** The preliminary draft Table II listed a legacy 22.40% for DynamicAAGPP; the empirical multi-scale
+  GNN baseline produces 29.58% MAPE (`results/formal_ablation_results.csv`, Table VII).
+- **GNN Checkpoints:** Pre-trained binary checkpoints (`.pt`) are omitted to keep the submission minimal/lightweight;
+  full paper results are preserved in `results/`, and the training scripts (`scripts/train_exp010p.py`, etc.) are provided for complete retraining.
+
+## Submission Layout (Drive Package)
+
 ```
-Outputs:
-* `data/processed/circuitnet_tabular_features.csv` (5,004 processed designs)
-* `data/processed/train.csv` (4,003 samples)
-* `data/processed/val.csv` (500 samples)
-* `data/processed/test.csv` (501 samples)
-
-### 4. Run Baseline Experiments (Increment 1)
-Train the Analytical, Ridge, Random Forest, and XGBoost models:
-```bash
-python src/train_baseline.py
+submission for drive/
+├── code.zip                         # Unzips into standalone codebase (data, src, scripts, results, tests, demo)
+│   ├── demo.py, README.md, requirements.txt
+│   ├── data/processed/              # CircuitNet train / val / test CSVs
+│   ├── data/custom/                 # External benchmark suites (cores, epfl, iscas85, tricky)
+│   ├── results/                     # Pre-computed paper ablation and benchmark logs (Tables I-VII)
+│   ├── src/                         # Netlist graph elaboration, dynamic activity propagation, GNN architectures
+│   ├── scripts/                     # Evaluation, ablation, training, and table reproduction scripts
+│   └── tests/rtl/                   # Verilog netlists for adder topology validation
+├── report/
+│   └── IEEE_Report.pdf (or IEEE_FINAL_REPORT.pdf)    # Camera-ready 4-page IEEE conference report
+└── presentation/
+    └── RTL_Power_Estimation.pptx                    # Final presentation slide deck
 ```
-
----
-
-## 📂 Repository Structure
-
-```
-├── README.md                  # Project overview, datasets, and quickstart
-├── PROGRESS_TRACKER.md        # Real-time task, milestone, and blocker tracking
-├── experiments.csv            # Structured CSV logging all experimental runs
-├── project_plan.md            # In-depth architectural specification and research plan
-├── requirements.txt           # Python dependency requirements
-│
-├── data/
-│   ├── circuitnet_raw/        # Downloaded CircuitNet 3.0 archives & raw designs
-│   └── processed/             # Clean tabular datasets (train.csv, val.csv, test.csv)
-│
-├── scripts/
-│   ├── download_circuitnet.py # Resumable streaming downloader for CircuitNet 3.0
-│   └── preprocess_circuitnet.py# Tabular feature extraction and power label parser
-│
-└── src/
-    └── train_baseline.py      # Increment 1 baseline training & evaluation suite
-```
-
----
-
-## 👥 Team Work Breakdown
-
-* **Person 1 (Dataset & Graph Ingestion):** Public dataset acquisition (CircuitNet 3.0), feature extraction pipelines, Yosys JSON $\to$ PyG graph parser.
-* **Person 2 (EDA & Simulation Lead):** OpenROAD/OpenSTA Nangate45 ground truth pipeline, Verilator C++ testbenches, streaming VCD/SAIF switching activity extraction.
-* **Person 3 (ML Lead & Evaluation):** Baseline model development (XGBoost, Analytical), PyTorch Geometric GNN architecture (GATv2), ranking loss, and Pareto trade-off analysis.
-
----
-
-## 📄 License
-This repository is licensed under the Apache 2.0 License.

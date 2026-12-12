@@ -1,0 +1,113 @@
+{
+  "normality_diagnostics": {
+    "raw_residuals": {
+      "skewness": 12.8012,
+      "kurtosis": 232.0714,
+      "dagostino_p": 9.095490693987639e-210
+    },
+    "log_residuals": {
+      "skewness": 0.3579,
+      "kurtosis": 3.2603,
+      "dagostino_p": 1.7610712854853913e-12
+    },
+    "verdict": "Confirms log-normal error distribution; mathematically justifies log-target objective"
+  },
+  "residual_diagnostics": {
+    "breusch_pagan_raw_r": 0.2383,
+    "breusch_pagan_log_r": -0.0293,
+    "max_feature_bias": [
+      "count_buf",
+      {
+        "spearman_rho": 0.0678,
+        "p_value": 0.12984251041689318
+      }
+    ]
+  },
+  "hypothesis_testing": {
+    "wilcoxon_w": 43663.0,
+    "p_value": 1.5511426238741182e-09,
+    "rank_biserial_effect_size": 0.3056,
+    "cliffs_delta": 0.3014,
+    "bonferroni_critical_alpha": 0.008333,
+    "statistically_significant": true
+  },
+  "seed_uncertainty": {
+    "mean_inter_seed_cv_percent": 1.48,
+    "max_inter_seed_cv_percent": 6.44,
+    "epistemic_variance_ratio_percent": 0.56
+  },
+  "noise_immunity": {
+    "5%_noise": {
+      "mape": 13.86,
+      "delta_mape": 3.02,
+      "amplification_ratio": 0.603
+    },
+    "10%_noise": {
+      "mape": 16.29,
+      "delta_mape": 5.44,
+      "amplification_ratio": 0.544
+    },
+    "20%_noise": {
+      "mape": 20.43,
+      "delta_mape": 9.59,
+      "amplification_ratio": 0.479
+    },
+    "30%_noise": {
+      "mape": 23.67,
+      "delta_mape": 12.83,
+      "amplification_ratio": 0.428
+    }
+  },
+  "power_strata_calibration": {
+    "< 1 mW": {
+      "count": 5,
+      "mape": 27.37,
+      "median_ape": 19.49,
+      "spearman_rho": 0.7
+    },
+    "1 - 5 mW": {
+      "count": 167,
+      "mape": 12.24,
+      "median_ape": 5.38,
+      "spearman_rho": 0.8956
+    },
+    "5 - 20 mW": {
+      "count": 250,
+      "mape": 10.3,
+      "median_ape": 7.66,
+      "spearman_rho": 0.9218
+    },
+    "20 - 50 mW": {
+      "count": 51,
+      "mape": 9.41,
+      "median_ape": 3.48,
+      "spearman_rho": 0.8593
+    },
+    "> 50 mW": {
+      "count": 28,
+      "mape": 7.06,
+      "median_ape": 2.88,
+      "spearman_rho": 0.9256
+    }
+  },
+  "tail_risk": {
+    "ape_90th": 27.72,
+    "ape_95th_var": 36.65,
+    "ape_99th": 54.44,
+    "cvar_95_expected_shortfall": 50.58
+  },
+  "bootstrap_confidence_intervals": {
+    "mape_95ci": [
+      9.75,
+      12.0
+    ],
+    "median_ape_95ci": [
+      5.07,
+      7.43
+    ],
+    "spearman_rho_95ci": [
+      0.9779,
+      0.9872
+    ]
+  }
+}

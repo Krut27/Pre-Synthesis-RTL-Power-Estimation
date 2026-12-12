@@ -1,0 +1,144 @@
+{
+  "dataset_name": "CircuitNet 3.0 Blind Holdout Partition",
+  "sample_size": 1000,
+  "metrics_summary": [
+    {
+      "model": "Ours: EXP-017F Log-Ensemble",
+      "blind_n": 1000,
+      "mape": 15.62,
+      "median_ape": 10.08,
+      "mae_mW": 3.0281,
+      "rmse_mW": 9.7319,
+      "pearson_r": 0.955,
+      "spearman_rho": 0.9698,
+      "r2_score": 0.9075,
+      "pct_within_15pct": 66.0,
+      "pct_within_20pct": 77.0
+    },
+    {
+      "model": "Ours: Tuned ExtraTrees (log)",
+      "blind_n": 1000,
+      "mape": 15.84,
+      "median_ape": 10.0,
+      "mae_mW": 3.038,
+      "rmse_mW": 9.7668,
+      "pearson_r": 0.9544,
+      "spearman_rho": 0.9685,
+      "r2_score": 0.9068,
+      "pct_within_15pct": 65.4,
+      "pct_within_20pct": 76.4
+    },
+    {
+      "model": "Ours: Tuned CatBoost (log)",
+      "blind_n": 1000,
+      "mape": 15.28,
+      "median_ape": 11.11,
+      "mae_mW": 3.2377,
+      "rmse_mW": 10.0148,
+      "pearson_r": 0.9524,
+      "spearman_rho": 0.977,
+      "r2_score": 0.902,
+      "pct_within_15pct": 62.5,
+      "pct_within_20pct": 76.5
+    },
+    {
+      "model": "Ours: Tuned XGBoost (log)",
+      "blind_n": 1000,
+      "mape": 15.29,
+      "median_ape": 10.46,
+      "mae_mW": 3.1518,
+      "rmse_mW": 9.8196,
+      "pearson_r": 0.9549,
+      "spearman_rho": 0.974,
+      "r2_score": 0.9058,
+      "pct_within_15pct": 65.2,
+      "pct_within_20pct": 75.9
+    },
+    {
+      "model": "Ours: Tuned HistGB (log)",
+      "blind_n": 1000,
+      "mape": 15.49,
+      "median_ape": 10.89,
+      "mae_mW": 3.2129,
+      "rmse_mW": 10.0403,
+      "pearson_r": 0.9509,
+      "spearman_rho": 0.9751,
+      "r2_score": 0.9015,
+      "pct_within_15pct": 64.5,
+      "pct_within_20pct": 75.2
+    },
+    {
+      "model": "Prior Art: PRIMAL-GBDT (DAC'19)",
+      "blind_n": 1000,
+      "mape": 17.14,
+      "median_ape": 10.79,
+      "mae_mW": 3.2078,
+      "rmse_mW": 9.5788,
+      "pearson_r": 0.9544,
+      "spearman_rho": 0.9716,
+      "r2_score": 0.9104,
+      "pct_within_15pct": 61.6,
+      "pct_within_20pct": 73.1
+    },
+    {
+      "model": "Baseline: Random Forest (MSE)",
+      "blind_n": 1000,
+      "mape": 18.2,
+      "median_ape": 11.1,
+      "mae_mW": 3.4431,
+      "rmse_mW": 9.8516,
+      "pearson_r": 0.9527,
+      "spearman_rho": 0.965,
+      "r2_score": 0.9052,
+      "pct_within_15pct": 61.6,
+      "pct_within_20pct": 72.7
+    },
+    {
+      "model": "Baseline: Ridge Regression",
+      "blind_n": 1000,
+      "mape": 43.14,
+      "median_ape": 26.8,
+      "mae_mW": 4.8021,
+      "rmse_mW": 11.5073,
+      "pearson_r": 0.9501,
+      "spearman_rho": 0.9375,
+      "r2_score": 0.8707,
+      "pct_within_15pct": 33.1,
+      "pct_within_20pct": 41.0
+    }
+  ],
+  "slice_analysis": {
+    "Small Designs (< 500 cells)": {
+      "count": 530,
+      "mape": 13.52,
+      "median_ape": 10.08,
+      "rho": 0.9302
+    },
+    "Medium Designs (500 - 2,000 cells)": {
+      "count": 341,
+      "mape": 17.9,
+      "median_ape": 9.75,
+      "rho": 0.9097
+    },
+    "Large Designs (> 2,000 cells)": {
+      "count": 129,
+      "mape": 18.21,
+      "median_ape": 10.47,
+      "rho": 0.8571
+    }
+  },
+  "bootstrap_95ci": {
+    "mape": [
+      14.24294973917233,
+      17.199332820904537
+    ],
+    "median_ape": [
+      9.032091374567571,
+      11.00764339100795
+    ]
+  },
+  "hypothesis_test_vs_primal": {
+    "w_stat": 207008.0,
+    "p_val": 1.1040701505164077e-06
+  }
+}

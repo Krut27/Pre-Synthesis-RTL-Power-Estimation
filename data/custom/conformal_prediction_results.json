@@ -1,0 +1,54 @@
+{
+  "conformal_calibration_quantiles": {
+    "q05": -0.25754624007828275,
+    "q10": -0.17593210844589333,
+    "q90": 0.2319383838027293,
+    "q95": 0.3485293684150706
+  },
+  "overall_coverage_80pct_target": 74.44152431011827,
+  "overall_coverage_90pct_target": 86.99080157687254,
+  "per_suite_coverage": [
+    {
+      "suite": "1. CircuitNet Standard Test",
+      "N": 501,
+      "coverage_80": 82.63473053892216,
+      "coverage_90": 91.01796407185628
+    },
+    {
+      "suite": "2. CircuitNet Blind Holdout",
+      "N": 1000,
+      "coverage_80": 73.5,
+      "coverage_90": 85.3
+    },
+    {
+      "suite": "3. CircuitNet Tricky Holdout",
+      "N": 1500,
+      "coverage_80": 72.39999999999999,
+      "coverage_90": 87.06666666666666
+    },
+    {
+      "suite": "4. Module 3 External IP Cores",
+      "N": 12,
+      "coverage_80": 83.33333333333334,
+      "coverage_90": 91.66666666666666
+    },
+    {
+      "suite": "5. Canonical Academic ISCAS'85",
+      "N": 9,
+      "coverage_80": 66.66666666666666,
+      "coverage_90": 66.66666666666666
+    },
+    {
+      "suite": "6. Pathological Microarchitectures",
+      "N": 12,
+      "coverage_80": 75.0,
+      "coverage_90": 83.33333333333334
+    },
+    {
+      "suite": "7. Canonical EPFL Benchmark Suite",
+      "N": 10,
+      "coverage_80": 60.0,
+      "coverage_90": 60.0
+    }
+  ]
+}

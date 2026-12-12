@@ -1,0 +1,13 @@
+core_id,category,gates,golden_gt_mW,raw_pred_mW,calibrated_pred_mW,ape_percent
+aes_rcon,Hardware Cryptography,6,0.0133,0.0327,0.0143,7.47
+alu_64,General Purpose Arithmetic,152,0.4048,0.9235,0.4033,0.37
+brent_kung32,Parallel Prefix Tree Depth,157,0.4185,0.9875,0.4312,3.04
+cordic_core,Iterative Math & Trigonometry,481,1.6148,2.9965,1.3085,18.97
+dalU_block,DSP Arithmetic Logic,749,2.3032,4.4813,1.9569,15.04
+fir_filter,DSP & Audio Signal Processing,2151,6.9576,15.5327,6.7829,2.51
+fmrv32im_cpu,RISC-V 32-bit CPU,67,0.165,0.3168,0.1384,16.15
+picorv32_div,RISC-V Processor Arithmetic,1298,3.3204,7.9413,3.4678,4.44
+ripple32,Carry-Chain Linear Depth,157,0.4027,0.9939,0.434,7.77
+spi_ctrl,Serial Communication,79,0.1826,0.4439,0.1938,6.16
+sync_fifo,Queue & Storage,118,0.2544,0.7806,0.3409,33.98
+uart_rx,Serial Communication,77,0.1962,0.4001,0.1747,10.96

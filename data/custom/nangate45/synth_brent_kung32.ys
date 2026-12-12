@@ -1,0 +1,9 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/tests/rtl/brent_kung32.v"
+hierarchy -check -top brent_kung32
+proc
+opt
+techmap
+opt
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/brent_kung32_nangate_mapped.v"

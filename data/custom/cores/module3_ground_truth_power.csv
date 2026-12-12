@@ -1,0 +1,13 @@
+core_id,category,num_mapped_cells,golden_leakage_mW,golden_internal_mW,golden_switching_mW,golden_total_power_mW
+picorv32_div,RISC-V Processor Arithmetic,1298,0.25332,0.00894,3.05818,3.3204
+fmrv32im_cpu,RISC-V 32-bit CPU,67,0.01207,0.00034,0.15256,0.165
+fir_filter,DSP & Audio Signal Processing,2151,0.46906,0.02295,6.46562,6.9576
+alu_64,General Purpose Arithmetic,152,0.03125,0.00096,0.37257,0.4048
+cordic_core,Iterative Math & Trigonometry,481,0.10543,0.0051,1.50431,1.6148
+uart_rx,Serial Communication,77,0.01362,0.0004,0.1822,0.1962
+spi_ctrl,Serial Communication,79,0.01334,0.00036,0.16888,0.1826
+aes_rcon,Hardware Cryptography,6,0.00127,7e-05,0.01201,0.0133
+sync_fifo,Queue & Storage,118,0.02355,0.00107,0.22977,0.2544
+dalU_block,DSP Arithmetic Logic,749,0.15162,0.00552,2.14603,2.3032
+ripple32,Carry-Chain Linear Depth,157,0.03538,0.00191,0.3654,0.4027
+brent_kung32,Parallel Prefix Tree Depth,157,0.03479,0.0018,0.38195,0.4185

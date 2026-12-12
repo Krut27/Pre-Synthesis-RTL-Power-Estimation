@@ -1,0 +1,124 @@
+{
+  "summary_metrics": {
+    "dataset_name": "Module 3 Open-Source IP Benchmark (Nangate45)",
+    "sample_size": 12,
+    "mape": 10.57,
+    "median_ape": 7.62,
+    "max_ape": 33.98,
+    "mae_mW": 0.0973,
+    "rmse_mW": 0.1516,
+    "pearson_r": 0.9975,
+    "spearman_rho": 0.972,
+    "layout_calibration_factor": 2.29
+  },
+  "per_core_results": [
+    {
+      "core_id": "aes_rcon",
+      "category": "Hardware Cryptography",
+      "gates": 6,
+      "golden_gt_mW": 0.0133,
+      "raw_pred_mW": 0.0327,
+      "calibrated_pred_mW": 0.0143,
+      "ape_percent": 7.47
+    },
+    {
+      "core_id": "alu_64",
+      "category": "General Purpose Arithmetic",
+      "gates": 152,
+      "golden_gt_mW": 0.4048,
+      "raw_pred_mW": 0.9235,
+      "calibrated_pred_mW": 0.4033,
+      "ape_percent": 0.37
+    },
+    {
+      "core_id": "brent_kung32",
+      "category": "Parallel Prefix Tree Depth",
+      "gates": 157,
+      "golden_gt_mW": 0.4185,
+      "raw_pred_mW": 0.9875,
+      "calibrated_pred_mW": 0.4312,
+      "ape_percent": 3.04
+    },
+    {
+      "core_id": "cordic_core",
+      "category": "Iterative Math & Trigonometry",
+      "gates": 481,
+      "golden_gt_mW": 1.6148,
+      "raw_pred_mW": 2.9965,
+      "calibrated_pred_mW": 1.3085,
+      "ape_percent": 18.97
+    },
+    {
+      "core_id": "dalU_block",
+      "category": "DSP Arithmetic Logic",
+      "gates": 749,
+      "golden_gt_mW": 2.3032,
+      "raw_pred_mW": 4.4813,
+      "calibrated_pred_mW": 1.9569,
+      "ape_percent": 15.04
+    },
+    {
+      "core_id": "fir_filter",
+      "category": "DSP & Audio Signal Processing",
+      "gates": 2151,
+      "golden_gt_mW": 6.9576,
+      "raw_pred_mW": 15.5327,
+      "calibrated_pred_mW": 6.7829,
+      "ape_percent": 2.51
+    },
+    {
+      "core_id": "fmrv32im_cpu",
+      "category": "RISC-V 32-bit CPU",
+      "gates": 67,
+      "golden_gt_mW": 0.165,
+      "raw_pred_mW": 0.3168,
+      "calibrated_pred_mW": 0.1384,
+      "ape_percent": 16.15
+    },
+    {
+      "core_id": "picorv32_div",
+      "category": "RISC-V Processor Arithmetic",
+      "gates": 1298,
+      "golden_gt_mW": 3.3204,
+      "raw_pred_mW": 7.9413,
+      "calibrated_pred_mW": 3.4678,
+      "ape_percent": 4.44
+    },
+    {
+      "core_id": "ripple32",
+      "category": "Carry-Chain Linear Depth",
+      "gates": 157,
+      "golden_gt_mW": 0.4027,
+      "raw_pred_mW": 0.9939,
+      "calibrated_pred_mW": 0.434,
+      "ape_percent": 7.77
+    },
+    {
+      "core_id": "spi_ctrl",
+      "category": "Serial Communication",
+      "gates": 79,
+      "golden_gt_mW": 0.1826,
+      "raw_pred_mW": 0.4439,
+      "calibrated_pred_mW": 0.1938,
+      "ape_percent": 6.16
+    },
+    {
+      "core_id": "sync_fifo",
+      "category": "Queue & Storage",
+      "gates": 118,
+      "golden_gt_mW": 0.2544,
+      "raw_pred_mW": 0.7806,
+      "calibrated_pred_mW": 0.3409,
+      "ape_percent": 33.98
+    },
+    {
+      "core_id": "uart_rx",
+      "category": "Serial Communication",
+      "gates": 77,
+      "golden_gt_mW": 0.1962,
+      "raw_pred_mW": 0.4001,
+      "calibrated_pred_mW": 0.1747,
+      "ape_percent": 10.96
+    }
+  ]
+}

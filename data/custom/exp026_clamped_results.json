@@ -1,0 +1,11 @@
+{
+  "model_name": "EXP-026 Physically Clamped Stacking Meta-Learner",
+  "density_bounds": {
+    "min_density_uW": 3.9118098644617656,
+    "max_density_uW": 38.71252575539568
+  },
+  "grand_total_mape": 13.986347074055603,
+  "grand_total_median_ape": 9.663047990456262,
+  "pearson_r": 0.9541552264652745,
+  "top10_outlier_mape": 106.2033251984823
+}

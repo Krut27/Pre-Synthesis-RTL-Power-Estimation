@@ -1,0 +1,9 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/iscas85/c1355.v"
+hierarchy -check -top c1355
+proc
+opt
+techmap
+opt
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/iscas85/c1355_nangate_mapped.v"

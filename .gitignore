@@ -1,21 +1,23 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Large Raw Datasets (Do NOT commit to git)
-data/circuitNetv3.zip
-data/circuitnet_raw/
-data/deepcircuitx_raw/
-data/custom/vcd/
-
-# Virtual Environments
-venv/
-env/
 .venv/
-
-# IDE / OS files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+__pycache__/
+*.pyc
+data/circuitnet_raw/
+data/interim/
+data/processed/graphs/
+data/processed/dynamic_graphs/
+.pytest_cache/
+models/
+*.joblib
+*.pt
+catboost_info/
+*.zip
+archive/
+slides/
+final_submission/
+submissions/
+sprint2_package/
+Early-Stage RTL Power Estimation/
+submission for drive/
+working submission/
+teammate_package/
+ML_FOR_EEE_IEEE.pdf

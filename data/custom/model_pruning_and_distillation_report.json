@@ -1,0 +1,271 @@
+{
+  "teacher_baseline": {
+    "model": "EXP-017F Pentafold Ensemble",
+    "test_mape": 10.84,
+    "test_median_ape": 6.16,
+    "latency_microseconds": 96291.8,
+    "size_megabytes": 122.98
+  },
+  "component_pruning": [
+    {
+      "config": "4-Model Full (ET 0.85 + CB 0.05 + XGB 0.05 + HGB 0.05)",
+      "mape": 10.84,
+      "med_ape": 6.16,
+      "pearson_r": 0.9632,
+      "latency_us": 92986.6,
+      "size_mb": 122.98,
+      "speedup_vs_teacher": 1.0
+    },
+    {
+      "config": "3-Model Pruned (ET 0.85 + CB 0.075 + XGB 0.075)",
+      "mape": 10.84,
+      "med_ape": 6.1,
+      "pearson_r": 0.9633,
+      "latency_us": 87634.9,
+      "size_mb": 121.95,
+      "speedup_vs_teacher": 1.1
+    },
+    {
+      "config": "2-Model Pruned (ET 0.90 + CB 0.10)",
+      "mape": 10.88,
+      "med_ape": 6.29,
+      "pearson_r": 0.9628,
+      "latency_us": 75616.5,
+      "size_mb": 119.39,
+      "speedup_vs_teacher": 1.3
+    },
+    {
+      "config": "2-Model Pruned (ET 0.90 + XGB 0.10)",
+      "mape": 10.74,
+      "med_ape": 6.29,
+      "pearson_r": 0.9633,
+      "latency_us": 87349.3,
+      "size_mb": 119.96,
+      "speedup_vs_teacher": 1.1
+    },
+    {
+      "config": "1-Model Standalone ExtraTrees (100% ET)",
+      "mape": 10.76,
+      "med_ape": 6.44,
+      "pearson_r": 0.9625,
+      "latency_us": 75126.5,
+      "size_mb": 117.39,
+      "speedup_vs_teacher": 1.3
+    },
+    {
+      "config": "1-Model Standalone CatBoost (100% CB)",
+      "mape": 12.75,
+      "med_ape": 9.26,
+      "pearson_r": 0.9617,
+      "latency_us": 1462.2,
+      "size_mb": 2.0,
+      "speedup_vs_teacher": 65.9
+    },
+    {
+      "config": "1-Model Standalone XGBoost (100% XGB)",
+      "mape": 11.64,
+      "med_ape": 7.63,
+      "pearson_r": 0.9683,
+      "latency_us": 588.2,
+      "size_mb": 2.57,
+      "speedup_vs_teacher": 163.7
+    },
+    {
+      "config": "1-Model Standalone HistGB (100% HGB)",
+      "mape": 12.54,
+      "med_ape": 8.87,
+      "pearson_r": 0.9595,
+      "latency_us": 4358.5,
+      "size_mb": 1.02,
+      "speedup_vs_teacher": 22.1
+    }
+  ],
+  "tree_structural_pruning": [
+    {
+      "n_estimators": 300,
+      "max_depth": 20,
+      "label": "Baseline (300 trees, depth 20)",
+      "mape": 10.76,
+      "med_ape": 6.44,
+      "latency_us": 73388.4,
+      "size_mb": 117.39,
+      "speedup_vs_teacher": 1.3
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 18,
+      "label": "Pruned Tier 1 (200 trees, depth 18)",
+      "mape": 11.05,
+      "med_ape": 6.36,
+      "latency_us": 57650.8,
+      "size_mb": 68.09,
+      "speedup_vs_teacher": 1.7
+    },
+    {
+      "n_estimators": 100,
+      "max_depth": 15,
+      "label": "Pruned Tier 2 (100 trees, depth 15)",
+      "mape": 11.96,
+      "med_ape": 7.93,
+      "latency_us": 35322.4,
+      "size_mb": 23.24,
+      "speedup_vs_teacher": 2.7
+    },
+    {
+      "n_estimators": 50,
+      "max_depth": 12,
+      "label": "Pruned Tier 3 (50 trees, depth 12)",
+      "mape": 14.2,
+      "med_ape": 10.62,
+      "latency_us": 23836.1,
+      "size_mb": 5.95,
+      "speedup_vs_teacher": 4.0
+    },
+    {
+      "n_estimators": 25,
+      "max_depth": 10,
+      "label": "Ultra-Compact Tier 4 (25 trees, depth 10)",
+      "mape": 16.46,
+      "med_ape": 12.68,
+      "latency_us": 23094.7,
+      "size_mb": 1.48,
+      "speedup_vs_teacher": 4.2
+    },
+    {
+      "n_estimators": 10,
+      "max_depth": 8,
+      "label": "Micro Tier 5 (10 trees, depth 8)",
+      "mape": 18.48,
+      "med_ape": 15.15,
+      "latency_us": 19663.2,
+      "size_mb": 0.25,
+      "speedup_vs_teacher": 4.9
+    }
+  ],
+  "feature_pruning": [
+    {
+      "label": "All 20 Features (Full Netlist)",
+      "n_features": 20,
+      "features": [
+        "is_augmented",
+        "total_cells",
+        "count_dff",
+        "count_inv",
+        "count_buf",
+        "count_nand",
+        "count_and",
+        "count_nor",
+        "count_or",
+        "count_xor",
+        "count_mux",
+        "count_aoi_oai",
+        "count_adder",
+        "count_other",
+        "ratio_seq_to_comb",
+        "mean_drive_strength",
+        "max_drive_strength",
+        "mean_fanout",
+        "max_fanout",
+        "sum_fanout"
+      ],
+      "mape": 11.96,
+      "med_ape": 7.93
+    },
+    {
+      "label": "Top 12 Features",
+      "n_features": 12,
+      "features": [
+        "is_augmented",
+        "ratio_seq_to_comb",
+        "count_buf",
+        "count_xor",
+        "mean_drive_strength",
+        "mean_fanout",
+        "total_cells",
+        "count_dff",
+        "count_inv",
+        "max_fanout",
+        "count_nand",
+        "max_drive_strength"
+      ],
+      "mape": 12.1,
+      "med_ape": 7.92
+    },
+    {
+      "label": "Top 8 Features",
+      "n_features": 8,
+      "features": [
+        "is_augmented",
+        "ratio_seq_to_comb",
+        "count_buf",
+        "count_xor",
+        "mean_drive_strength",
+        "mean_fanout",
+        "total_cells",
+        "count_dff"
+      ],
+      "mape": 13.4,
+      "med_ape": 9.15
+    },
+    {
+      "label": "Top 5 Core Features",
+      "n_features": 5,
+      "features": [
+        "is_augmented",
+        "ratio_seq_to_comb",
+        "count_buf",
+        "count_xor",
+        "mean_drive_strength"
+      ],
+      "mape": 15.48,
+      "med_ape": 11.3
+    }
+  ],
+  "distillation_experiments": [
+    {
+      "alpha": 0.0,
+      "label": "Student ET-100 (alpha=0.0 Pure Teacher)",
+      "mape": 12.3,
+      "med_ape": 8.48,
+      "pearson_r": 0.9664
+    },
+    {
+      "alpha": 0.3,
+      "label": "Student ET-100 (alpha=0.3 Blended Distillation)",
+      "mape": 12.14,
+      "med_ape": 7.89,
+      "pearson_r": 0.9602
+    },
+    {
+      "alpha": 0.5,
+      "label": "Student ET-100 (alpha=0.5 Blended Distillation)",
+      "mape": 12.29,
+      "med_ape": 8.51,
+      "pearson_r": 0.9624
+    },
+    {
+      "alpha": 0.7,
+      "label": "Student ET-100 (alpha=0.7 Blended Distillation)",
+      "mape": 12.15,
+      "med_ape": 8.1,
+      "pearson_r": 0.9569
+    },
+    {
+      "alpha": 1.0,
+      "label": "Student ET-100 (alpha=1.0 Pure Ground-Truth)",
+      "mape": 11.96,
+      "med_ape": 7.93,
+      "pearson_r": 0.9604
+    }
+  ],
+  "final_distilled_student": {
+    "model": "Distilled Student ExtraTrees-100 (alpha=0.5)",
+    "saved_path": "C:\\Users\\Kruti\\Desktop\\MLEE PROJ\\models\\distilled_student_et100.pkl",
+    "test_mape": 12.29,
+    "tricky_blind_1500_mape": 14.69,
+    "latency_microseconds": 35660.4,
+    "size_megabytes": 23.3,
+    "inference_speedup_factor": 2.7,
+    "memory_compression_factor": 5.3
+  }
+}

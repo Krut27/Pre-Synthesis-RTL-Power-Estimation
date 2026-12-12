@@ -1,0 +1,9 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/picorv32_div.v"
+hierarchy -check -top picorv32_pcpi_div
+proc
+opt
+techmap
+opt
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/picorv32_div_nangate_mapped.v"

@@ -1,0 +1,11 @@
+total_cells,count_dff,count_inv,count_buf,count_nand,count_and,count_nor,count_or,count_xor,count_mux,count_aoi_oai,count_adder,count_other,ratio_seq_to_comb,mean_drive_strength,max_drive_strength,mean_fanout,max_fanout,sum_fanout,is_augmented,circuit_id,category,description,golden_signoff_power_mW
+74,0,6,0,18,8,14,3,0,0,25,0,0,0.0,1.0,1.0,3.3508771929824563,18.0,191.0,0,ctrl,Random Control,Controller state and control logic,0.05569200000000005
+109,0,17,0,30,9,21,4,0,0,28,0,0,0.0,1.0,1.0,1.7964071856287425,5.0,300.0,0,router,Random Control,Network-on-Chip router switch,0.06901550000000012
+128,0,12,0,32,4,24,9,0,1,46,0,0,0.0,1.0,1.0,2.6893939393939394,20.0,355.0,0,int2float,Random Control,32-bit Integer-to-Floating-Point converter,0.09708099999999997
+300,0,8,0,32,0,260,0,0,0,0,0,0,0.0,1.0,1.0,12.307692307692308,16.0,640.0,0,dec,Random Control,Decoder logic block,0.2940419999999988
+361,0,13,0,75,9,78,20,0,2,164,0,0,0.0,1.0,1.0,2.9694444444444446,45.0,1069.0,0,cavlc,Random Control,H.264 video variable-length decoder,0.3269092500000004
+334,0,21,0,31,15,85,10,0,127,45,0,0,0.0,1.0,1.0,1.711751662971175,4.0,772.0,0,priority,Random Control,Multi-channel priority encoder,0.2905754999999993
+670,0,57,0,118,25,178,40,0,13,239,0,0,0.0,1.0,1.0,2.72459499263623,53.0,1850.0,0,i2c,Random Control,I2C serial bus controller,0.5257960000000035
+670,0,0,0,102,86,185,103,0,0,194,0,0,0.0,1.0,1.0,1.9698870765370138,4.0,1570.0,0,adder,Arithmetic,256-bit ripple-carry adder,0.4448470000000035
+1734,0,465,0,113,16,145,19,0,369,607,0,0,0.0,1.0,1.0,1.9834593572778827,40.0,4197.0,0,max,Arithmetic,32-bit maximum of 4 parallel inputs,3.876648000000129
+1419,0,3,0,130,2,258,2,0,256,768,0,0,0.0,1.0,1.0,3.249297752808989,129.0,4627.0,0,bar,Arithmetic,64-bit barrel shifter,1.7161925000000153

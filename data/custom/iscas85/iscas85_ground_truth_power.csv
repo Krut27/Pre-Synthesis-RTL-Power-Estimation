@@ -1,0 +1,10 @@
+circuit_id,description,mapped_cells,golden_leakage_mW,golden_internal_mW,golden_switching_mW,golden_total_power_mW
+c17,NAND gate primitive circuit,6,0.00097,2e-05,0.01164,0.0126
+c432,27-channel interrupt controller,86,0.01816,0.00033,0.20508,0.2236
+c499,32-bit SEC-DED error-correcting circuit,166,0.0439,0.00242,0.52353,0.5699
+c880,8-bit arithmetic logic unit (ALU),167,0.03569,0.00129,0.40684,0.4438
+c1355,32-bit SEC-DED circuit (NAND structural),166,0.04397,0.00243,0.52422,0.5706
+c1908,16-bit SEC-DED error-correcting circuit,208,0.04502,0.00215,0.57554,0.6227
+c3540,8-bit ALU and multi-function control unit,507,0.10768,0.00308,1.3192,1.43
+c5315,9-bit ALU with lookahead carry generators,747,0.15619,0.00557,1.78376,1.9455
+c6288,16x16-bit array multiplier (high switching),1338,0.27768,0.0172,6.16841,6.4633

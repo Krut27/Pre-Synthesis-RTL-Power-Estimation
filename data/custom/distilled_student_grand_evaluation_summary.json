@@ -1,0 +1,70 @@
+{
+  "total_circuits": 3034,
+  "table": [
+    {
+      "testbed": "1. CircuitNet Standard Test",
+      "n_circuits": 501,
+      "teacher_mape": 10.84,
+      "pruned_mape": 11.46,
+      "distilled_mape": 12.15,
+      "distilled_med_ape": 8.85,
+      "distilled_r": 0.9603
+    },
+    {
+      "testbed": "2. CircuitNet Blind Holdout",
+      "n_circuits": 1000,
+      "teacher_mape": 15.73,
+      "pruned_mape": 16.05,
+      "distilled_mape": 15.78,
+      "distilled_med_ape": 10.87,
+      "distilled_r": 0.9538
+    },
+    {
+      "testbed": "3. CircuitNet Tricky Holdout",
+      "n_circuits": 1500,
+      "teacher_mape": 13.76,
+      "pruned_mape": 14.23,
+      "distilled_mape": 13.57,
+      "distilled_med_ape": 10.3,
+      "distilled_r": 0.9571
+    },
+    {
+      "testbed": "4. Module 3 External IP Cores",
+      "n_circuits": 12,
+      "teacher_mape": 11.58,
+      "pruned_mape": 11.55,
+      "distilled_mape": 26.12,
+      "distilled_med_ape": 27.0,
+      "distilled_r": 0.9922
+    },
+    {
+      "testbed": "5. Academic ISCAS'85 Suite",
+      "n_circuits": 9,
+      "teacher_mape": 19.07,
+      "pruned_mape": 21.83,
+      "distilled_mape": 39.25,
+      "distilled_med_ape": 44.06,
+      "distilled_r": 0.9407
+    },
+    {
+      "testbed": "6. Tricky Microarchitectures",
+      "n_circuits": 12,
+      "teacher_mape": 26.9,
+      "pruned_mape": 24.83,
+      "distilled_mape": 30.12,
+      "distilled_med_ape": 24.43,
+      "distilled_r": 0.8475
+    }
+  ],
+  "grand_totals": {
+    "teacher_mape": 13.99,
+    "teacher_med_ape": 9.68,
+    "pruned_mape": 14.43,
+    "distilled_student_mape": 14.26,
+    "distilled_student_med_ape": 10.34,
+    "distilled_pearson_r": 0.9549,
+    "distilled_spearman_rho": 0.9813,
+    "speedup_factor": 147.7,
+    "compression_factor": 87.8
+  }
+}

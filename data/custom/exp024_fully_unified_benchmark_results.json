@@ -1,0 +1,219 @@
+{
+  "model_name": "EXP-024 Fully Unified Grand Master Model",
+  "grand_total_mape": 14.048391085205955,
+  "grand_total_median_ape": 9.6893131554997,
+  "pearson_r": 0.9539528705340155,
+  "pathological_mape": 17.912235064154146,
+  "top10_outlier_mape": 113.07054942057748,
+  "per_suite_mape": {
+    "1. CircuitNet Standard Test": 10.764631337849428,
+    "2. CircuitNet Blind Holdout": 15.399758550743417,
+    "3. CircuitNet Tricky Holdout": 14.157337624663619,
+    "4. Module 3 External IP Cores": 12.389552208381984,
+    "5. Canonical Academic ISCAS'85": 17.630321714664323,
+    "6. Pathological Microarchitectures": 17.912235064154146,
+    "7. Canonical EPFL Benchmark Suite": 21.216283266311272
+  },
+  "pathological_details": [
+    {
+      "circuit_id": "rca_64",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 328,
+      "dff": 0,
+      "golden_mW": 0.1845417499999994,
+      "pred_mW": 0.16807311068869057,
+      "ape": 8.924072363738219
+    },
+    {
+      "circuit_id": "cla_64",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 320,
+      "dff": 0,
+      "golden_mW": 0.1703444999999994,
+      "pred_mW": 0.16794172859024883,
+      "ape": 1.4105365361080475
+    },
+    {
+      "circuit_id": "kogge_stone_32",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 224,
+      "dff": 0,
+      "golden_mW": 0.1536172499999999,
+      "pred_mW": 0.1116655563171829,
+      "ape": 27.30923361980313
+    },
+    {
+      "circuit_id": "shift_reg_pure_128",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 128,
+      "dff": 128,
+      "golden_mW": 0.0929972500000001,
+      "pred_mW": 0.07088207749683484,
+      "ape": 23.780458565350308
+    },
+    {
+      "circuit_id": "lfsr_fibonacci_64",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 67,
+      "dff": 64,
+      "golden_mW": 0.048998,
+      "pred_mW": 0.03894950121543679,
+      "ape": 20.50797743696316
+    },
+    {
+      "circuit_id": "ring_counter_64",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 64,
+      "dff": 64,
+      "golden_mW": 0.046544,
+      "pred_mW": 0.03542211572501617,
+      "ape": 23.895419978909917
+    },
+    {
+      "circuit_id": "johnson_counter_64",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 64,
+      "dff": 64,
+      "golden_mW": 0.046544,
+      "pred_mW": 0.03542211572501617,
+      "ape": 23.895419978909917
+    },
+    {
+      "circuit_id": "crossbar_switch_4x4_8bit",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 176,
+      "dff": 0,
+      "golden_mW": 0.1197679999999998,
+      "pred_mW": 0.08647924624695882,
+      "ape": 27.794363897736485
+    },
+    {
+      "circuit_id": "onehot_decoder_6to64",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 92,
+      "dff": 0,
+      "golden_mW": 0.0814270000000001,
+      "pred_mW": 0.04659261967259341,
+      "ape": 42.77988913678097
+    },
+    {
+      "circuit_id": "priority_encoder_64to6",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 146,
+      "dff": 0,
+      "golden_mW": 0.0831885000000001,
+      "pred_mW": 0.07696721268047253,
+      "ape": 7.478542490281176
+    },
+    {
+      "circuit_id": "crc32_parallel",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 82,
+      "dff": 0,
+      "golden_mW": 0.04460025,
+      "pred_mW": 0.04323396525912436,
+      "ape": 3.0634015299816504
+    },
+    {
+      "circuit_id": "fsm_traffic_complex",
+      "suite": "6. Pathological Microarchitectures",
+      "gates": 78,
+      "dff": 12,
+      "golden_mW": 0.073726,
+      "pred_mW": 0.07675429930976753,
+      "ape": 4.107505235286777
+    }
+  ],
+  "top10_outliers_details": [
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e0",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 789,
+      "dff": 9,
+      "golden_mW": 3.17132791,
+      "pred_mW": 7.443825951651175,
+      "ape": 134.72268282882092
+    },
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e2",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 1318,
+      "dff": 9,
+      "golden_mW": 5.02136432,
+      "pred_mW": 11.481201421083103,
+      "ape": 128.64705067014742
+    },
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e4",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 780,
+      "dff": 9,
+      "golden_mW": 2.79460263,
+      "pred_mW": 8.530321937393794,
+      "ape": 205.24275064443756
+    },
+    {
+      "circuit_id": "3791_macc_module.e0",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 4310,
+      "dff": 30,
+      "golden_mW": 49.19761214,
+      "pred_mW": 84.91232529237519,
+      "ape": 72.5944036689078
+    },
+    {
+      "circuit_id": "4066_macc_simple_clr.e9",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 1071,
+      "dff": 17,
+      "golden_mW": 7.78326127,
+      "pred_mW": 15.538037931270456,
+      "ape": 99.6340273345399
+    },
+    {
+      "circuit_id": "4301_square.e4",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 4374,
+      "dff": 48,
+      "golden_mW": 22.63217861,
+      "pred_mW": 53.78207515888813,
+      "ape": 137.63543088655453
+    },
+    {
+      "circuit_id": "4421_my_mac.e2",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 4148,
+      "dff": 31,
+      "golden_mW": 41.23339778,
+      "pred_mW": 63.0306138134482,
+      "ape": 52.863012041226455
+    },
+    {
+      "circuit_id": "4629_MAC.e8",
+      "suite": "2. CircuitNet Blind Holdout",
+      "gates": 4289,
+      "dff": 64,
+      "golden_mW": 40.81054659,
+      "pred_mW": 73.72616079676243,
+      "ape": 80.65467619791178
+    },
+    {
+      "circuit_id": "5069_mul_16_32_mult.e2",
+      "suite": "3. CircuitNet Tricky Holdout",
+      "gates": 1534,
+      "dff": 47,
+      "golden_mW": 12.3424625,
+      "pred_mW": 26.99562427498284,
+      "ape": 118.7215417910554
+    },
+    {
+      "circuit_id": "5517_cf_fir_3_8_8_3.e3",
+      "suite": "3. CircuitNet Tricky Holdout",
+      "gates": 829,
+      "dff": 30,
+      "golden_mW": 8.52747029,
+      "pred_mW": 17.054080852569125,
+      "ape": 99.98991814217302
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "Method 2 (Baseline)": {
+    "grand_mape": 13.847286405472682,
+    "med_ape": 9.452977840819901,
+    "top10_ape": 113.77709732258143
+  },
+  "Method 2 + Arbiter Mutex": {
+    "grand_mape": 13.849921875286265,
+    "med_ape": 9.753993599330858,
+    "top10_ape": 117.31356336746755
+  },
+  "arbiter_breakdown": [
+    {
+      "circuit_id": "1204_arbiter_IN_node.e5",
+      "suite": "1. CircuitNet Standard Test",
+      "golden_mW": 1.56557091,
+      "pred_m2": 2.1710591620155597,
+      "ape_m2": 38.67523649986316,
+      "pred_arb": 2.2240137117097083,
+      "ape_arb": 42.057679885589366
+    },
+    {
+      "circuit_id": "2984_ChannelArbiter.e5",
+      "suite": "1. CircuitNet Standard Test",
+      "golden_mW": 6.77785747,
+      "pred_m2": 5.953033165924721,
+      "ape_m2": 12.169395826425946,
+      "pred_arb": 6.309179542774118,
+      "ape_arb": 6.914838933989585
+    },
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e0",
+      "suite": "2. CircuitNet Blind Holdout",
+      "golden_mW": 3.17132791,
+      "pred_m2": 7.063401777403927,
+      "ape_m2": 122.72694523739511,
+      "pred_arb": 7.230775480917748,
+      "ape_arb": 128.00466196249468
+    },
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e2",
+      "suite": "2. CircuitNet Blind Holdout",
+      "golden_mW": 5.02136432,
+      "pred_m2": 11.501780463330824,
+      "ape_m2": 129.05688036853746,
+      "pred_arb": 11.153930799047957,
+      "ape_arb": 122.12948689307525
+    },
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e4",
+      "suite": "2. CircuitNet Blind Holdout",
+      "golden_mW": 2.79460263,
+      "pred_m2": 8.721730402684868,
+      "ape_m2": 212.09197003743134,
+      "pred_arb": 9.289872287383599,
+      "ape_arb": 232.42194033802934
+    },
+    {
+      "circuit_id": "3759_arbiter_for_dcache.e7",
+      "suite": "2. CircuitNet Blind Holdout",
+      "golden_mW": 3.03021884,
+      "pred_m2": 5.122561239660727,
+      "ape_m2": 69.04921756940588,
+      "pred_arb": 5.318061347873985,
+      "ape_arb": 75.50090038625676
+    },
+    {
+      "circuit_id": "5163_mig_7series_v4_0_axi_mc_cmd_arbiter.e0",
+      "suite": "3. CircuitNet Tricky Holdout",
+      "golden_mW": 4.13921352,
+      "pred_m2": 3.3468213063684913,
+      "ape_m2": 19.143545260538016,
+      "pred_arb": 3.4241695824584015,
+      "ape_arb": 17.27487441966025
+    },
+    {
+      "circuit_id": "5163_mig_7series_v4_0_axi_mc_cmd_arbiter.e1",
+      "suite": "3. CircuitNet Tricky Holdout",
+      "golden_mW": 6.2399509,
+      "pred_m2": 5.926261461509364,
+      "ape_m2": 5.027113891082635,
+      "pred_arb": 5.690301877510626,
+      "ape_arb": 8.808547235353636
+    },
+    {
+      "circuit_id": "5163_mig_7series_v4_0_axi_mc_cmd_arbiter.e5",
+      "suite": "3. CircuitNet Tricky Holdout",
+      "golden_mW": 6.4580885,
+      "pred_m2": 5.859248706580506,
+      "ape_m2": 9.272709617087061,
+      "pred_arb": 5.695094820969796,
+      "ape_arb": 11.814543560841624
+    }
+  ]
+}

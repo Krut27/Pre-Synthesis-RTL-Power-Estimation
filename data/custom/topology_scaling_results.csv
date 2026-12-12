@@ -1,0 +1,9 @@
+Bitwidth,Architecture,Gate Count,Logic Depth,GNN Pred (mW),Tabular Pred (mW),Blend (w_GNN=0.05),Blend (w_GNN=0.00)
+8,Ripple,37,14,1.044,0.377,0.397,0.377
+8,Brent-Kung,35,9,1.893,0.363,0.394,0.363
+16,Ripple,77,30,1.141,0.677,0.695,0.677
+16,Brent-Kung,80,13,3.211,0.7,0.755,0.7
+32,Ripple,157,62,1.308,1.278,1.279,1.278
+32,Brent-Kung,173,17,4.929,1.397,1.488,1.397
+64,Ripple,317,126,1.501,2.478,2.416,2.478
+64,Brent-Kung,362,21,7.441,2.815,2.955,2.815

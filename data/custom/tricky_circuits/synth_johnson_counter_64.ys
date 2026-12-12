@@ -1,0 +1,11 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/tricky_circuits/johnson_counter_64.v"
+hierarchy -check -top johnson_counter_64
+proc
+opt
+simplemap
+opt
+dfflibmap -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+opt
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/tricky_circuits/johnson_counter_64_nangate_mapped.v"

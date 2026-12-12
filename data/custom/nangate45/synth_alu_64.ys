@@ -1,0 +1,10 @@
+read_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/alu_64.v"
+hierarchy -check -top alu_64
+proc
+opt
+techmap
+opt
+dfflibmap -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+abc -liberty "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/nangate45/NangateOpenCellLibrary_typical.lib"
+clean
+write_verilog "C:/Users/Kruti/Desktop/MLEE PROJ/data/custom/cores/alu_64_nangate_mapped.v"
